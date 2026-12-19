@@ -144,13 +144,9 @@ def theorem1_prob(n: int, q: int, r: int, s: int) -> Fraction:
         return Fraction(0, 1)
     tot = Fraction(0, 1)
     if s == 0:
-        eb = (n * (n + 1)) // 2 + (r * (r - 1)) // 2
-        sign = -1 if ((n - r) % 2 == 1) else 1
-        tot += Fraction(sign, q ** eb) / (phi_frac(r, q) * phi_frac(n - r, q))
+        tot += wr_coeff(r, n, q)
     if r == 0:
-        eb = (n * (n + 1)) // 2 + (s * (s - 1)) // 2
-        sign = -1 if ((n - s) % 2 == 1) else 1
-        tot += Fraction(sign, q ** eb) / (phi_frac(s, q) * phi_frac(n - s, q))
+        tot += wr_coeff(s, n, q)
     for tp in range(g + 1):
         t = r + tp
         if t >= n:
@@ -379,19 +375,32 @@ def main() -> None:
                         genus0_checks += 1
             assert total == 1, f"Prob sum != 1 at {(q, n)}: {total}"
 
-    # 4. Exact c_n(t, u) monotonicity and upper bound over Q
+    # 4. Exact c_n(t, u) monotonicity and upper bound over Q (explicit split counts)
+    for q in [2, 3, 4, 5]:
+        assert cn_exact(1, q, 0, 0) == 1
     cn_checks = 0
+    cn_u_eq_0 = 0
+    cn_u_ge_1 = 0
+    cn_tu_ge_1 = 0
     for q in [2, 3, 4, 5]:
         for n in range(2, 13):
             for t in range(n):
                 for u in range(min(n, n - t + 1)):
                     c = cn_exact(n, q, t, u)
                     assert 0 < c <= 1
-                    if u >= 1:
-                        assert c <= cn_exact(n, q, t, u - 1)
+                    if u == 0:
+                        assert c == 1
+                        cn_u_eq_0 += 1
+                    else:
+                        if t >= 1:
+                            assert c < cn_exact(n, q, t, u - 1)
+                        else:
+                            assert c == cn_exact(n, q, t, u - 1) == 1
+                        cn_u_ge_1 += 1
                     if t >= 1 and u >= 1:
                         bound = Fraction(q * (q ** t - 1) * (q ** u - 1), ((q - 1) ** 2) * (q ** n))
                         assert 1 - c <= bound
+                        cn_tu_ge_1 += 1
                     cn_checks += 1
 
     # 5. Exact q-moments and covariance over Q
@@ -494,7 +503,38 @@ def main() -> None:
             rows[str(n)] = row
         small_counts[str(q)] = rows
 
-    # 8. Check exact linear q^{-n} identity on small q-moment (m, k) = (2, 1) and (2, 2)
+    # 8. Exact n=1 (q >= 3) counts: a_{0,0}(q) = q - 3, a_{0,1}(q) = a_{1,0}(q) = 1
+    n1_checks = {}
+    for q in [3, 4, 5, 7]:
+        G = gl_order(1, q)
+        a00 = theorem1_prob(1, q, 0, 0) * G
+        a01 = theorem1_prob(1, q, 0, 1) * G
+        a10 = theorem1_prob(1, q, 1, 0) * G
+        assert a00 == q - 3 and a01 == 1 and a10 == 1
+        assert a00.denominator == 1
+        n1_checks[str(q)] = {"a00": int(a00), "a01": int(a01), "a10": int(a10)}
+
+    # 9. General finite-n mixed q-moment formula (including boundary terms)
+    general_qmom_count = 0
+    for q in [2, 3]:
+        n_range = range(2, 6) if q == 2 else range(1, 6)
+        for n in n_range:
+            probs = {
+                (r, s): theorem1_prob(n, q, r, s)
+                for r in range(n + 1)
+                for s in range(n + 1 - r)
+            }
+            for m in range(6):
+                for k in range(6):
+                    lhs = sum(pv * (q ** (m * r + k * s)) for (r, s), pv in probs.items())
+                    rhs = Fraction(qbin_int(m, n, q) + qbin_int(k, n, q), 1)
+                    for t in range(n):
+                        for u in range(min(n, n - t + 1)):
+                            rhs += cn_exact(n, q, t, u) * qbin_int(m, t, q) * qbin_int(k, u, q)
+                    assert lhs == rhs, f"gen qmom fail {(q, n, m, k)}: {lhs} != {rhs}"
+                    general_qmom_count += 1
+
+    # 10. Representative mixed q-moments at n=5
     qmom_checks = []
     for q in [2, 3]:
         for (m, k) in [(1, 1), (2, 1), (2, 2)]:
@@ -513,6 +553,11 @@ def main() -> None:
         "theorem1_vs_lm_pairs": t1_pairs,
         "genus0_checks": genus0_checks,
         "cn_monotonicity_and_bound_checks": cn_checks,
+        "cn_u_eq_0": cn_u_eq_0,
+        "cn_u_ge_1": cn_u_ge_1,
+        "cn_tu_ge_1": cn_tu_ge_1,
+        "n1_checks": n1_checks,
+        "general_qmom_checks": general_qmom_count,
         "cov_table": cov_table,
         "galois_numbers": galois_checks,
         "qmom_checks": qmom_checks,

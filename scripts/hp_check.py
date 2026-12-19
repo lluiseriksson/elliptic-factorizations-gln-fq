@@ -101,13 +101,16 @@ def main() -> None:
         K3 = 1 / pi ** 4
         Cq = K1 + K2 + K3
 
-        # 6. Verify explicit bound |a_{r,s}/T - 1| <= C_q * q^{-g-min(r,s)} on grid
+        # 6. Verify explicit bound |a_{r,s}/T - 1| <= C_q * q^{-g-min(r,s)} on grid (r+s<=n, g>=0)
         max_ratio_err = mp.mpf(0)
+        thm3_grid_count = 0
         for n in range(2, 11):
             G = vzf.gl_order(n, q)
             for r in range(n):
-                for s in range(n - r):
+                for s in range(min(n, n - r + 1)):
                     g = n - r - s
+                    assert g >= 0
+                    thm3_grid_count += 1
                     a = frac_to_mp(vzf.theorem1_prob(n, q, r, s)) * G
                     T = (
                         (mp.mpf(q) ** (n * n - r * r - s * s))
@@ -135,8 +138,8 @@ def main() -> None:
             tv = mp.mpf("0.5") * (tv + max(mp.mpf(0), 1 - mass_n))
             tv_rows.append({
                 "n": n,
-                "d_tv": mp.nstr(tv, 12),
-                "qn_d_tv": mp.nstr(tv * (mp.mpf(q) ** n), 10),
+                "d_tv": mp.nstr(tv, 22),
+                "qn_d_tv": mp.nstr(tv * (mp.mpf(q) ** n), 22),
             })
 
         # 8. Check N_{n,g}(q) / (q^{(n+g)^2/2} / |GL_g(q)|) vs th3 / th2
@@ -150,26 +153,33 @@ def main() -> None:
             denom = (mp.mpf(q) ** (mp.mpf((n + g) ** 2) / 2)) / mp.mpf(vzf.gl_order(g, q))
             rat = N_ng / denom
             target = th3 if (k % 2 == 0) else th2
+            theta_k = (pi ** 4) * sum(
+                (mp.mpf(q) ** (mp.mpf(-((2 * r - k) ** 2)) / 2))
+                / (phi_m_mp(r, q) ** 2 * phi_m_mp(k - r, q) ** 2)
+                for r in range(k + 1)
+            )
             genus_rows.append({
                 "n": n, "g": g, "k": k,
-                "ratio": mp.nstr(rat, 10),
-                "target": mp.nstr(target, 10),
-                "rel_err": mp.nstr(abs(rat / target - 1), 6),
+                "ratio": mp.nstr(rat, 22),
+                "theta_k": mp.nstr(theta_k, 22),
+                "target": mp.nstr(target, 22),
+                "rel_err": mp.nstr(abs(rat / target - 1), 22),
             })
 
         results["by_q"][str(q)] = {
-            "phi_inf": mp.nstr(pi, 16),
+            "phi_inf": mp.nstr(pi, 22),
             "p_0_to_4": [mp.nstr(probs[r], 12) for r in range(5)],
-            "mu": mp.nstr(mu, 12),
-            "var": mp.nstr(var, 12),
-            "tv_const": mp.nstr(tv_const, 12),
-            "genus_tv_const": mp.nstr(genus_tv_const, 12),
-            "theta3": mp.nstr(th3, 12),
-            "theta2": mp.nstr(th2, 12),
+            "mu": mp.nstr(mu, 22),
+            "var": mp.nstr(var, 22),
+            "tv_const": mp.nstr(tv_const, 22),
+            "genus_tv_const": mp.nstr(genus_tv_const, 22),
+            "theta3": mp.nstr(th3, 22),
+            "theta2": mp.nstr(th2, 22),
             "S0": mp.nstr(S0, 12),
             "Cq": mp.nstr(Cq, 10),
             "max_scaled_thm3_err": mp.nstr(max_ratio_err, 10),
             "tv_rows": tv_rows,
+            "thm3_grid_count": thm3_grid_count,
             "genus_rows": genus_rows,
         }
 

@@ -118,3 +118,28 @@ def test_hp_results_present_and_consistent() -> None:
         assert float(d["tv_const"]) > 0
         assert float(d["theta3"]) > 1
         assert float(d["theta2"]) > 0
+
+
+def test_n1_exact_counts() -> None:
+    data = json.loads((ROOT / "summary.json").read_text(encoding="utf-8"))
+    for q in [3, 4, 5, 7]:
+        rec = data["n1_checks"][str(q)]
+        assert rec == {"a00": q - 3, "a01": 1, "a10": 1}
+        assert vzf.cn_exact(1, q, 0, 0) == 1
+
+
+def test_cn_split_counts_and_general_qmom() -> None:
+    data = json.loads((ROOT / "summary.json").read_text(encoding="utf-8"))
+    assert data["cn_u_eq_0"] == 308
+    assert data["cn_u_ge_1"] == 1408
+    assert data["cn_tu_ge_1"] == 1144
+    assert data["cn_u_eq_0"] + data["cn_u_ge_1"] == data["cn_monotonicity_and_bound_checks"] == 1716
+    assert data["general_qmom_checks"] == 324
+
+
+def test_thm3_grid_count_and_boundary_extension() -> None:
+    hp = json.loads((ROOT / "hp_results.json").read_text(encoding="utf-8"))
+    assert sum(hp["by_q"][q]["thm3_grid_count"] for q in ["2", "3", "4", "5"]) == 1056
+    # Global boundary term B_{n,q}(r,s) = 1_{s=0} w_r(n) + 1_{r=0} w_s(n) vanishes for r+s > n
+    assert vzf.wr_coeff(5, 3, 2) == 0
+    assert vzf.wr_coeff(4, 3, 3) == 0

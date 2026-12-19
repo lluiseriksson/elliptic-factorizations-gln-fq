@@ -47,23 +47,23 @@
 \begin{abstract}
 Lewis and Morales (\emph{European J.\ Combin.}\ \textbf{58} (2016), 75-95) derived an exact generating function for the number $a_{r,s}(q)$ of factorizations $c = u v$ of a regular elliptic element $c \in \GL_n(\Fq)$ into two factors with fixed-space dimensions $r = \dim \ker(u - I)$ and $s = \dim \ker(v - I)$, defined the genus of such a factorization by $g = n - r - s$, proved the fixed-genus growth rate $\Theta(q^{(n+g)^2/2}/|\GL_g(\Fq)|)$, and posed three open questions: (1) the asymptotic growth rate of genus-$g$ factorizations when $g$ grows with $n$ (such as $g = \alpha n$ for $\alpha \in (0,1)$); (2) the limiting distribution and higher moments of the genus of a random factorization ($u$ uniform in $\GL_n(\Fq)$, $v = u^{-1} c$); and (3) whether partitioning $\GL_n(\Fq)$ by fixed-space dimension yields a supercharacter theory.
 
-We resolve all three questions unconditionally. Starting from the Lewis and Morales generating function, we establish a separated exact expansion for $a_{r,s}(q)/|\GL_n(\Fq)|$ with no cross-term in the summation exponent for every prime power $q \ge 2$ and every integer $n \ge 2$ (and also for $n = 1$ when $q \ge 3$, where regular elliptic elements exist). From this expansion we prove:
+We resolve all three questions unconditionally. Starting from the Lewis and Morales generating function, we establish a separated exact expansion for $a_{r,s}(q)/|\GL_n(\Fq)|$ with no cross-term in the summation exponent for every prime power $q \ge 2$ and every integer $n \ge 2$ (and also for $n = 1$ when $q \ge 3$, assuming $c \ne 1$). From this expansion we prove:
 \begin{enumerate}
   \item \emph{Question 2.} For every fixed prime power $q \ge 2$, the pair $(R_n, S_n) = (\dim\ker(u - I), \dim\ker(v - I))$ converges in total variation as $n \to \infty$ to a pair $(R_\infty, S_\infty)$ of independent copies of the limiting nullity law $p_q(r) = q^{-r^2}\phi_\infty(q)/\phi_r(q)^2$, where $\phi_m(q) = \prod_{k=1}^m (1 - q^{-k})$ and $\phi_\infty(q) = \prod_{k=1}^\infty (1 - q^{-k})$. In particular, the co-genus $n - g_n = R_n + S_n$ converges in total variation to $R_\infty + S_\infty$. We determine all exact finite-$n$ $q$-moments in terms of Galois numbers $G_q(m) = \sum_{t=0}^m \binom{m}{t}_q$, prove the exact covariance $\Cov(q^{R_n}, q^{S_n}) = -(q - 1)/(q^n - q)$ for all $n \ge 2$, identify the exact signed $q^{-n}$ correction measure, and obtain the sharp total variation limit $\lim_{n\to\infty} q^n \dTV((R_n, S_n), (R_\infty, S_\infty)) = 2\phi_\infty(q)^2/(q - 1)$.
-  \item \emph{Question 1.} For every prime power $q \ge 2$ and every integer $n \ge 2$, we establish an explicit non-asymptotic pointwise estimate for $a_{r,s}(q)$ across all $0 \le r, s \le n - 1$ with $g = n - r - s \ge 0$, and deduce a single uniform asymptotic formula for the total count $N_{n,g}(q) = \sum_{r+s=n-g} a_{r,s}(q)$ valid across all $0 \le g \le n$ with relative error $O_q(q^{-(n+g)/2})$ (for $n = 1, q \ge 3$, directly $a_{0,0}(q) = 0$ and $a_{0,1}(q) = a_{1,0}(q) = 1$). Whenever $n - g \to \infty$ (covering fixed $g \ge 0$, linear genus $g = \alpha n$ with $\alpha \in (0,1)$, and $g = n - \omega(1)$), the ratio $N_{n,g}(q) / (q^{(n+g)^2/2}/|\GL_g(\Fq)|)$ converges to the Jacobi theta constant $\vartheta_3(0, q^{-2})$ for $n - g$ even and $\vartheta_2(0, q^{-2})$ for $n - g$ odd.
-  \item \emph{Question 3.} For every prime power $q \ge 2$ and every integer $n \ge 1$, the partition $\mathcal{K}_{n,q} = \{K_0, \dots, K_n\}$ of $\GL_n(\Fq)$ by fixed-space dimension forms the superclasses of a supercharacter theory if and only if $n = 1$ or $(n, q) = (2, 2)$, proved directly by showing that the square of the superclass sum $z_{n-1}$ fails to lie in $\spn\{z_0, \dots, z_n\}$ in all other cases.
+  \item \emph{Question 1.} For every prime power $q \ge 2$ and every integer $n \ge 2$, we establish an explicit non-asymptotic pointwise estimate for $a_{r,s}(q)$ across all $0 \le r, s \le n - 1$ with $g = n - r - s \ge 0$, and deduce a single uniform asymptotic formula for the total count $N_{n,g}(q) = \sum_{r+s=n-g} a_{r,s}(q)$ valid across all $0 \le g \le n$ with relative error $O_q(q^{-(n+g)/2})$ (for $n = 1, q \ge 3$, directly $a_{0,0}(q) = q - 3$ and $a_{0,1}(q) = a_{1,0}(q) = 1$). Whenever $n - g \to \infty$ (covering fixed $g \ge 0$, linear genus $g = \alpha n$ with $\alpha \in (0,1)$, and $g = n - \omega(1)$), the ratio $N_{n,g}(q) / (q^{(n+g)^2/2}/|\GL_g(\Fq)|)$ converges to the Jacobi theta constant $\vartheta_3(0, q^{-2})$ for $n - g$ even and $\vartheta_2(0, q^{-2})$ for $n - g$ odd.
+  \item \emph{Question 3.} For every prime power $q \ge 2$ and every integer $n \ge 1$, the partition $\mathcal{K}_{n,q} = \{K_r : 0 \le r \le n,\ K_r \ne \varnothing\}$ of $\GL_n(\Fq)$ by fixed-space dimension forms the superclasses of a supercharacter theory if and only if $n = 1$ or $(n, q) = (2, 2)$, proved directly by showing that the square of the superclass sum $z_{n-1}$ fails to lie in $\spn\{z_0, \dots, z_n\}$ in all other cases.
 \end{enumerate}
 
-The main proofs of Theorems~\ref{thm:separated}, \ref{thm:limit}, \ref{thm:allgenus}, and \ref{thm:superchar} are analytic and algebraic, taking the generating function of Lewis and Morales and Euler's $q$-series identities as inputs. Separate computational layers provide supporting checks: an exact zero-float script (\texttt{scripts/verify\_zero\_float.py}) checks finite instances and symbolic polynomial identities, a 50-digit \texttt{mpmath} script (\texttt{scripts/hp\_check.py}) checks numerical tables and constants, and a Pure-\texttt{Init} Lean 4.36.0 module (\texttt{lean/EllipticFactorizations.lean}) formalizes 44 algebraic identities, exponent inequalities, and finite-case arithmetic checks using only axioms contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$. Real limits, dominated convergence, and Euler's infinite product identity are proved analytically here rather than in Lean.
+The main proofs of Theorems~\ref{thm:separated}, \ref{thm:limit}, \ref{thm:allgenus}, and \ref{thm:superchar} are analytic and algebraic, taking the generating function of Lewis and Morales and Euler's $q$-series identities as inputs. Separate computational layers provide supporting checks: an exact zero-float script (\texttt{scripts/verify\_zero\_float.py}) checks finite instances and symbolic polynomial identities, a 50-digit \texttt{mpmath} script (\texttt{scripts/hp\_check.py}) checks numerical tables and constants, and a Pure-\texttt{Init} Lean 4.36.0 module (\texttt{lean/EllipticFactorizations.lean}) formalizes 44 algebraic identities, exponent inequalities, and finite-case arithmetic checks using only axioms contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$. Real limits and dominated convergence are proved analytically here (invoking Euler's $q$-series identity as a standard input) rather than in Lean.
 \end{abstract}
 
 \section{Introduction}
 
-Let $q \ge 2$ be a prime power and let $G_n = \GL_n(\Fq)$. An element $c \in G_n$ is \emph{regular elliptic} if its characteristic polynomial is irreducible over $\Fq$. Regular elliptic elements exist for every prime power $q \ge 2$ and every integer $n \ge 2$, and also for $n = 1$ when $q \ge 3$ (the elements of $\Fq^\times \setminus \{1\}$); for $(n, q) = (1, 2)$, $G_1 = \{1\}$ has no non-identity element and hence no regular elliptic element. Following Lewis and Morales~\cite{LM16}, for a fixed regular elliptic element $c \in G_n$ and nonnegative integers $r, s$, let $a_{r,s}(q)$ denote the number of ordered pairs $(u, v) \in G_n^2$ such that
+Let $q \ge 2$ be a prime power and let $G_n = \GL_n(\Fq)$. An element $c \in G_n$ is \emph{regular elliptic} if its characteristic polynomial is irreducible over $\Fq$, and we additionally assume $c \ne I$ (this condition is automatic for every $n \ge 2$, while for $n = 1$ it excludes the identity $1 \in \GL_1(\Fq)$ and holds for some element precisely when $q \ge 3$; for $(n, q) = (1, 2)$, $G_1 = \{1\}$ contains no non-identity element). Under this hypothesis, $\ker(c - I) = \{0\}$ holds in every admissible dimension $n \ge 1$. Following Lewis and Morales~\cite{LM16}, for a fixed regular elliptic element $c \in G_n$ and nonnegative integers $r, s$, let $a_{r,s}(q)$ denote the number of ordered pairs $(u, v) \in G_n^2$ such that
 \[
   c = u v, \qquad \dim \ker(u - I) = r, \qquad \dim \ker(v - I) = s.
 \]
-The \emph{genus} of such a factorization is defined by $g := n - r - s$. Note that $a_{r,s}(q)$ is independent of the choice of regular elliptic element $c$, since the counts depend only on central character values of the Gelfand-Graev and unipotent hook characters~\cite{LM16}. Moreover, $a_{r,s}(q) = 0$ whenever $r + s > n$ (equivalently $g < 0$), because for any $u, v \in G_n$ with $uv = c$,
+The \emph{genus} of such a factorization is defined by $g := n - r - s$. Note that $a_{r,s}(q)$ is independent of the choice of regular elliptic element $c$, as follows directly from~\cite[Theorem~1.2]{LM16} (proved there via primary characters of hook shape and normalized character values on fixed-space sums, under our standing assumption $c \ne I$). Moreover, $a_{r,s}(q) = 0$ whenever $r + s > n$ (equivalently $g < 0$), because for any $u, v \in G_n$ with $uv = c$,
 \[
   \dim \ker(u - I) + \dim \ker(v - I) \le n + \dim \ker(uv - I) = n,
 \]
@@ -85,7 +85,7 @@ Lewis and Morales~\cite[Theorem~1.2]{LM16} proved the following exact generating
     \frac{q^n - q^t - q^u + 1}{q - 1}\,
     \frac{(x; q^{-1})_t}{(q; q)_t}\,\frac{(y; q^{-1})_u}{(q; q)_u}.
 \end{multline}
-Using~\eqref{eq:LM12}, they proved that for fixed $g \ge 0$ and fixed $q$, the total number of genus-$g$ factorizations $N_{n,g}(q) := \sum_{r+s=n-g} a_{r,s}(q)$ satisfies $N_{n,g}(q) = \Theta(q^{(n+g)^2/2}/|\GL_g(\Fq)|)$ as $n \to \infty$~\cite[Theorem~5.1]{LM16}. At the end of~\cite{LM16}, they posed three open questions:
+Using~\eqref{eq:LM12}, they proved that for fixed $g \ge 0$ and fixed $q$, the total number of genus-$g$ factorizations $N_{n,g}(q) := \sum_{r+s=n-g} a_{r,s}(q)$ satisfies $N_{n,g}(q) = \Theta(q^{(n+g)^2/2}/|\GL_g(\Fq)|)$ as $n \to \infty$~\cite[Theorem~5.1]{LM16}. In the final section of~\cite{LM16} (their concluding open questions on asymptotic growth, limiting genus distribution, and supercharacter theories, labeled Questions~1 through~3 below), they posed:
 \begin{itemize}
   \item \emph{Question 1.} What is the asymptotic growth rate of $N_{n,g}(q)$ when $g$ grows with $n$, for example when $g = \alpha n$ with $\alpha \in (0, 1)$?
   \item \emph{Question 2.} Choosing $u$ uniformly at random in $\GL_n(\Fq)$ and setting $v = u^{-1} c$, what is the limiting distribution of the genus $g_n = n - R_n - S_n$ (where $R_n = \dim\ker(u - I)$ and $S_n = \dim\ker(v - I)$) as $n \to \infty$, and what are its higher moments?
@@ -104,7 +104,7 @@ and define the limiting probability mass function on $\mathbb{Z}_{\ge 0}$ by
 \begin{equation}\label{eq:pq}
   p_q(r) := \frac{q^{-r^2}\,\phi_\infty(q)}{\phi_r(q)^2} \qquad (r \in \mathbb{Z}_{\ge 0}).
 \end{equation}
-We write $G_q(m) := \sum_{t=0}^m \binom{m}{t}_q$ for the $m$-th Galois number (the total number of subspaces of $\Fq^m$). Our domain hypothesis for Theorems~\ref{thm:separated} and~\ref{thm:limit} is: \emph{every prime power $q \ge 2$ and every integer $n \ge 2$ (and also $n = 1$ when $q \ge 3$, where regular elliptic elements exist)}. In Theorem~\ref{thm:allgenus}, the explicit non-asymptotic bounds are stated for all prime powers $q \ge 2$ and all integers $n \ge 2$ (the case $n = 1, q \ge 3$ is trivial and noted separately: $a_{0,0}(q) = 0$ and $a_{0,1}(q) = a_{1,0}(q) = 1$). Theorem~\ref{thm:superchar} covers all prime powers $q \ge 2$ and all integers $n \ge 1$.
+We write $G_q(m) := \sum_{t=0}^m \binom{m}{t}_q$ for the $m$-th Galois number (the total number of subspaces of $\Fq^m$). Our domain hypothesis for Theorems~\ref{thm:separated} and~\ref{thm:limit} is: \emph{every prime power $q \ge 2$ and every integer $n \ge 2$ (and also $n = 1$ when $q \ge 3$, assuming $c \ne 1$)}. In Theorem~\ref{thm:allgenus}, the explicit non-asymptotic bounds are stated for all prime powers $q \ge 2$ and all integers $n \ge 2$ (the case $n = 1, q \ge 3$ is trivial and noted separately: $a_{0,0}(q) = q - 3$ and $a_{0,1}(q) = a_{1,0}(q) = 1$). Theorem~\ref{thm:superchar} covers all prime powers $q \ge 2$ and all integers $n \ge 1$.
 
 \begin{theorem}[Separated Exact Expansion]\label{thm:separated}
 For every prime power $q \ge 2$, every integer $n \ge 2$ (and also $n = 1$ when $q \ge 3$), and all integers $r, s \ge 0$ with $g := n - r - s \ge 0$, define
@@ -124,20 +124,20 @@ with $w_r(t) = 0$ for $t < r$. Then
 \end{equation}
 where the boundary term is
 \begin{equation}\label{eq:boundary}
-  B_{n,q}(r, s) :=
-  \mathbf{1}_{s = 0}\,\frac{(-1)^{n-r}\,q^{-\binom{n+1}{2} - \binom{r}{2}}}{\phi_r(q)\,\phi_{n-r}(q)}
-  + \mathbf{1}_{r = 0}\,\frac{(-1)^{n-s}\,q^{-\binom{n+1}{2} - \binom{s}{2}}}{\phi_s(q)\,\phi_{n-s}(q)}.
+  B_{n,q}(r, s) := \mathbf{1}_{s = 0}\,w_r(n) + \mathbf{1}_{r = 0}\,w_s(n),
 \end{equation}
 In particular, the summation exponent has no $tu$ cross-term, and for $r, s \ge 1$ with $r + s = n$ ($g = 0$) the sum collapses to the single term $(t, u) = (r, s)$, yielding $a_{r, n-r}(q) = (q^n - 1) q^{2r(n-r) - n}$ (while $a_{0,n}(q) = a_{n,0}(q) = 1$).
 \end{theorem}
 
 \begin{theorem}[Resolution of Question 2: Limiting Law, Exact Moments, and Sharp Rate]\label{thm:limit}
-Fix a prime power $q \ge 2$, and let $R_n = \dim\ker(u - I)$, $S_n = \dim\ker(v - I)$, and $g_n = n - R_n - S_n$ for $u$ uniform in $\GL_n(\Fq)$ and $v = u^{-1} c$ ($c$ regular elliptic).
+Fix a prime power $q \ge 2$, and let $R_n = \dim\ker(u - I)$, $S_n = \dim\ker(v - I)$, and $g_n = n - R_n - S_n$ for $u$ uniform in $\GL_n(\Fq)$ and $v = u^{-1} c$ ($c$ regular elliptic with $c \ne I$).
 \begin{enumerate}
-  \item \emph{Exact $q$-moments and covariance.} For every integer $m \ge 0$ and every $n \ge \max(m, 1)$ (with $q \ge 3$ if $n = 1$), $\E[q^{m R_n}] = \E[q^{m S_n}] = G_q(m)$ exactly. For all integers $m, k \ge 1$ and all $n \ge m + k$,
+  \item \emph{Exact $q$-moments and covariance.} With the convention $\binom{a}{b}_q = 0$ for $b > a$, for all integers $m, k \ge 0$ and all admissible $n \ge 1$ (with $q \ge 3$ if $n = 1$),
   \[
-    \E[q^{m R_n + k S_n}] = \sum_{t=0}^m \sum_{u=0}^k c_n(t, u)\binom{m}{t}_q \binom{k}{u}_q,
+    \E[q^{m R_n + k S_n}] = \binom{m}{n}_q + \binom{k}{n}_q
+    + \sum_{\substack{0 \le t, u < n \\ t + u \le n}} c_n(t, u)\binom{m}{t}_q \binom{k}{u}_q.
   \]
+  In particular, $\E[q^{m R_n}] = \E[q^{m S_n}] = \sum_{t=0}^{\min(m, n)} \binom{m}{t}_q$ (which stabilizes to $G_q(m)$ for all $n \ge m$), and for $m, k \ge 1$ with $n \ge m + k$ both boundary terms vanish so $\E[q^{m R_n + k S_n}] = \sum_{t=0}^m \sum_{u=0}^k c_n(t, u)\binom{m}{t}_q \binom{k}{u}_q$,
   and in particular for all $n \ge 2$, $\Cov(q^{R_n}, q^{S_n}) = -(q - 1)/(q^n - q)$. As $n \to \infty$, for all fixed $m, k \ge 1$,
   \begin{align*}
     \lim_{n \to \infty} \E[q^{m R_n + k S_n}] &= G_q(m) G_q(k), \\
@@ -168,12 +168,12 @@ For every prime power $q \ge 2$, let $S_0(q) := \sum_{j=0}^\infty q^{-\binom{j}{
 \begin{equation}\label{eq:Cq}
   C_q := \frac{1}{\phi_\infty(q)^4}\left(1 + S_0(q)^2\left(\frac{q}{(q-1)\phi_\infty(q)^2} + \frac{q}{(q-1)\phi_\infty(q)} + \frac{2}{q-1} + 4\right)\right).
 \end{equation}
-For all integers $n \ge 2$ and all $0 \le r, s \le n - 1$ with $g = n - r - s \ge 0$, define
+With the convention that $\GL_0(\Fq)$ is the trivial group of order $1$, for all integers $n \ge 2$ and all integers $r, s \ge 0$ with $g := n - r - s \ge 0$, define
 \[
   T(n, q, r, s) := \frac{q^{n^2 - r^2 - s^2}\,\phi_\infty(q)^4}{\phi_r(q)^2\,\phi_s(q)^2\,\phi_g(q)}.
 \]
 \begin{enumerate}
-  \item \emph{Explicit non-asymptotic pointwise bound.}
+  \item \emph{Explicit non-asymptotic pointwise bound.} For all integers $0 \le r, s \le n - 1$ with $g = n - r - s \ge 0$,
   \[
     \left|\frac{a_{r,s}(q)}{T(n, q, r, s)} - 1\right| \le C_q\,q^{-g - \min(r, s)}.
   \]
@@ -196,16 +196,16 @@ For all integers $n \ge 2$ and all $0 \le r, s \le n - 1$ with $g = n - r - s \g
       \vartheta_2(0, q^{-2}) = \displaystyle\sum_{m \in \mathbb{Z}} q^{-2(m + 1/2)^2}, & \text{if } k \text{ is odd.}
     \end{cases}
   \]
-  Consequently, for $g = \alpha n$ with $\alpha \in (0, 1)$ fixed, the growth rate of $N_{n,g}(q)$ is $\Theta_q(q^{(1 + 2\alpha - \alpha^2)n^2/2})$, with exact parity-dependent leading constant $\vartheta_3(0, q^{-2})/\phi_\infty(q)$ or $\vartheta_2(0, q^{-2})/\phi_\infty(q)$.
+  Consequently, for $g = \alpha n$ with $\alpha \in (0, 1)$ fixed, along integers $n$ such that $g = \alpha n$ is an integer, $N_{n,g}(q) = (1 + O_q(q^{-n/2}))\,\phi_\infty(q)^{-1} q^{(1 + 2\alpha - \alpha^2)n^2/2}\,\vartheta(n - g; q)$, where $\vartheta(k; q)$ denotes $\vartheta_3(0, q^{-2})$ for $k$ even and $\vartheta_2(0, q^{-2})$ for $k$ odd (so $N_{n,g}(q) \asymp_q q^{(1 + 2\alpha - \alpha^2)n^2/2}$; for rounded sequences $g = \alpha n + \delta_n$ with $\delta_n$ nonzero, the exact exponent $(n + g)^2/2 - g^2 = (1 + 2\alpha - \alpha^2)n^2/2 + (1 - \alpha)n\delta_n - \delta_n^2/2$ retains the linear term in $n$).
 \end{enumerate}
 \end{theorem}
 
 \begin{theorem}[Resolution of Question 3: Supercharacter Obstructions]\label{thm:superchar}
-Let $q \ge 2$ be a prime power and $n \ge 1$ an integer. Partition $\GL_n(\Fq)$ into the $n + 1$ subsets $K_r := \{g \in \GL_n(\Fq) : \dim\ker(g - I) = r\}$ for $0 \le r \le n$, and let $\mathcal{K}_{n,q} := \{K_0, \dots, K_n\}$. Then $\mathcal{K}_{n,q}$ is the set of superclasses of a supercharacter theory of $\GL_n(\Fq)$ if and only if $n = 1$ or $(n, q) = (2, 2)$.
+Let $q \ge 2$ be a prime power and $n \ge 1$ an integer. Let $K_r := \{g \in \GL_n(\Fq) : \dim\ker(g - I) = r\}$ for $0 \le r \le n$, and define the partition into nonempty blocks $\mathcal{K}_{n,q} := \{K_r : 0 \le r \le n,\ K_r \ne \varnothing\}$. Then $\mathcal{K}_{n,q}$ is the set of superclasses of a supercharacter theory of $\GL_n(\Fq)$ if and only if $n = 1$ or $(n, q) = (2, 2)$.
 \end{theorem}
 
 \begin{remark}[Verification scope and attribution]
-All proofs in Sections~\ref{sec:thm1} through~\ref{sec:thm4} are complete analytical and algebraic proofs starting from Lewis and Morales~\cite[Theorem~1.2]{LM16}, Euler's $q$-series identities, and the definition of supercharacter theories~\cite{DI08}. Note that Theorem~\ref{thm:separated} rewrites~\eqref{eq:LM12} into separated form; the genus-$0$ identity $a_{r, n-r}(q) = (q^n - 1)q^{2r(n-r)-n}$ already appears in~\cite{LM16,LRS} and is recovered immediately here. Note also that the exact constants $C_q$ and $\widetilde{C}_q$ in Theorem~\ref{thm:allgenus} are chosen for simplicity of proof rather than tightness, and that for $n = 1, q \ge 3$ the exact counts are directly $a_{0,0}(q) = 0$ and $a_{0,1}(q) = a_{1,0}(q) = 1$ (since $u v = c \in \Fq^\times \setminus \{1\}$ has one factor equal to $1$ if and only if the other equals $c$). The exact computational suite and Pure-\texttt{Init} Lean 4.36.0 artifact are itemized separately in Appendix~\ref{app:verify}.
+All proofs in Sections~\ref{sec:thm1} through~\ref{sec:thm4} are complete analytical and algebraic proofs starting from Lewis and Morales~\cite[Theorem~1.2]{LM16}, Euler's $q$-series identities, and the definition of supercharacter theories~\cite{DI08}. Note that Theorem~\ref{thm:separated} rewrites~\eqref{eq:LM12} into separated form; the general two-factor genus-$0$ identity $a_{r, n-r}(q) = (q^n - 1)q^{2r(n-r)-n}$ is due to Huang, Lewis, and Reiner~\cite[Theorem~4.2, eq.~(4.2)]{HLR17} (and also recovered in~\cite{LM16}; cf.~\cite{LRS} for reflection factorizations of Singer cycles). Likewise, the marginal limiting nullity law $p_q$ and its stabilized marginal Galois-number moments $G_q(m)$ for a uniform matrix in $\GL_n(\Fq)$ are established in Fulman and Stanton~\cite[Theorems~2.1 and~4.1]{FS16} (following earlier Rudvalis-Shinoda distribution results discussed there); the new content of Theorem~\ref{thm:limit} is the joint asymptotic independence of $(R_n, S_n)$, the exact finite-$n$ mixed $q$-moments and covariance, the exact signed $q^{-n}$ correction measure, and the sharp joint and co-genus total variation rates. Note also that the exact constants $C_q$ and $\widetilde{C}_q$ in Theorem~\ref{thm:allgenus} are chosen for simplicity of proof rather than tightness, and that for $n = 1, q \ge 3$ the exact counts are directly $a_{0,0}(q) = q - 3$ and $a_{0,1}(q) = a_{1,0}(q) = 1$ (since for $c \in \Fq^\times \setminus \{1\}$, $u v = c$ gives $u = 1$ or $v = 1$ for the two distinct choices $u \in \{1, c\}$, and the remaining $q - 3$ choices yield $u \ne 1$ and $v \ne 1$; thus $N_{1,0}(q) = 2$ and $N_{1,1}(q) = q - 3$). The exact computational suite and Pure-\texttt{Init} Lean 4.36.0 artifact are itemized separately in Appendix~\ref{app:verify}.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:separated}}\label{sec:thm1}
@@ -266,7 +266,7 @@ The total exponent of $(q - 1)$ is
 \[
   -r^2 - r(n - r) - \binom{n - r + 1}{2} = -\binom{n + 1}{2} - \binom{r}{2}
 \]
-(\texttt{boundary\_exponent\_identity}). Symmetrically, $(y; q^{-1})_n / (q; q)_n$ contributes $w_s(n)$ when $r = 0$, giving~\eqref{eq:boundary}.
+(\texttt{boundary\_exponent\_identity}). Symmetrically, $(y; q^{-1})_n / (q; q)_n$ contributes $w_s(n)$ when $r = 0$, giving~\eqref{eq:boundary}, which extends globally to all $(r, s) \in \mathbb{Z}_{\ge 0}^2$ since $w_r(n) = 0$ for $r > n$.
 
 \emph{Step 4: Genus $0$.} When $r, s \ge 1$ and $r + s = n$, we have $B_{n,q}(r, s) = 0$, and the only index pair satisfying $r \le t$, $s \le u$, $t + u \le n$ is $(t, u) = (r, s)$. Since
 \[
@@ -287,7 +287,7 @@ We begin with an exact monotonicity and perturbation lemma for $c_n(t, u)$.
 \begin{lemma}[Monotonicity and Uniform Bound on $c_n(t, u)$]\label{lem:cn}
 For every prime power $q \ge 2$, every integer $n \ge 2$, and all integers $0 \le t, u \le n - 1$ with $t + u \le n$:
 \begin{enumerate}
-  \item $c_n(t, 0) = c_n(0, u) = 1$;
+  \item $c_n(t, 0) = c_n(0, u) = 1$ (and this also holds for $n = 1$, where $c_1(0, 0) = (1 - q^{-1})/\phi_1(q) = 1$);
   \item if $t, u \ge 1$, then $0 < c_n(t, u) < c_n(t, u - 1) \le 1$;
   \item $0 \le 1 - c_n(t, u) \le \dfrac{q}{(q - 1)^2}(q^t - 1)(q^u - 1) q^{-n}$;
   \item for every fixed pair $(t, u) \in \mathbb{Z}_{\ge 0}^2$,
@@ -402,12 +402,12 @@ with equality iff $q^r = 2$, i.e., $(q, r) = (2, 1)$ (see {\small\texttt{tv\_d\_
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:limit}]
-\emph{Part (1).} Substitute $(x, y) = (q^m, q^k)$ into~\eqref{eq:LM12}. For $m \ge 0$ and $n \ge \max(m, 1)$ (with $q \ge 3$ if $n = 1$), setting $y = 1$ forces $u = 0$ (since $(1; q^{-1})_u = \delta_{u,0}$), and Lemma~\ref{lem:cn}(1) gives $c_n(t, 0) = 1$. If $n > m$, the boundary term $(q^m; q^{-1})_n / (q; q)_n$ vanishes and we obtain $\sum_{t=0}^m \binom{m}{t}_q = G_q(m)$. If $n = m$, the boundary term is $\binom{n}{n}_q = 1$, and adding it to $\sum_{t=0}^{n-1} \binom{n}{t}_q$ again gives $G_q(n)$. By symmetry, $\E[q^{m S_n}] = G_q(m)$.
-
-For $m, k \ge 1$ and $n \ge m + k$, we have $n > m$ and $n > k$, so both boundary terms in~\eqref{eq:LM12} vanish at $(x, y) = (q^m, q^k)$. All pairs $(t, u)$ with $0 \le t \le m$ and $0 \le u \le k$ satisfy $t + u \le m + k \le n$ and $t, u \le n - 1$, yielding
+\emph{Part (1).} Substitute $(x, y) = (q^m, q^k)$ into~\eqref{eq:LM12} (with $0^0 := 1$ for zeroth moments). For every nonnegative integer $a$ and $b$, we have $(q^a; q^{-1})_b / (q; q)_b = \binom{a}{b}_q$ (vanishing whenever $b > a$). Using the identification $\tilde{c}_n(t, u) = c_n(t, u)$ from Step~2 of Theorem~\ref{thm:separated} yields immediately
 \[
-  \E[q^{m R_n + k S_n}] = \sum_{t=0}^m \sum_{u=0}^k c_n(t, u)\binom{m}{t}_q \binom{k}{u}_q.
+  \E[q^{m R_n + k S_n}] = \binom{m}{n}_q + \binom{k}{n}_q
+  + \sum_{\substack{0 \le t, u < n \\ t + u \le n}} c_n(t, u)\binom{m}{t}_q \binom{k}{u}_q
 \]
+for all $m, k \ge 0$ and all admissible $n \ge 1$. Setting $k = 0$ forces $u = 0$ (since $\binom{0}{u}_q = \delta_{u,0}$); by Lemma~\ref{lem:cn}(1) (including $c_1(0, 0) = 1$ for $n = 1$), $\E[q^{m R_n}] = \binom{m}{n}_q + \sum_{t=0}^{n-1} \binom{m}{t}_q = \sum_{t=0}^{\min(m,n)} \binom{m}{t}_q$, which equals $G_q(m)$ whenever $n \ge m$ (and $\E[q^{m S_n}] = \E[q^{m R_n}]$ by symmetry). When $m, k \ge 1$ and $n \ge m + k$, we have $n > m$ and $n > k$, so both boundary terms vanish and all pairs $0 \le t \le m$, $0 \le u \le k$ satisfy $t, u < n$ and $t + u \le n$, giving the stabilized mixed-moment sum.
 For $m = k = 1$ and $n \ge 2$, $c_n(1, 1) = q^{-1}(q^n - 2q + 1)/(q^{n-1} - 1) = 1 - (q - 1)/(q^n - q)$ (\texttt{q\_cov\_num\_identity}), so $\Cov(q^{R_n}, q^{S_n}) = \E[q^{R_n+S_n}] - 4 = -(q - 1)/(q^n - q)$. For general fixed $m, k \ge 1$, Lemma~\ref{lem:cn}(4) gives $\E[q^{m R_n + k S_n}] \to \sum_{t=0}^m \sum_{u=0}^k \binom{m}{t}_q \binom{k}{u}_q = G_q(m) G_q(k)$ and
 \[
   \lim_{n\to\infty} q^n\bigl(\E[q^{m R_n + k S_n}] - G_q(m) G_q(k)\bigr)
@@ -437,7 +437,7 @@ pointwise and in $\ell^1(\mathbb{Z}_{\ge 0}^2)$, by Lemma~\ref{lem:euler}(1). Fo
   \le \sum_{\substack{t, u \ge 0 \\ t + u \ge n}} \left(\sum_{r=0}^t q^t |w_r(t)|\right)\left(\sum_{s=0}^u q^u |w_s(u)|\right)
   \xrightarrow{n\to\infty} 0
 \]
-by Lemma~\ref{lem:euler}(2). For the boundary term $B_{n,q}$, since $\phi_m(q) \ge \phi_\infty(q)$,
+by Lemma~\ref{lem:euler}(2). For the boundary term $B_{n,q}$, since $w_r(n) = 0$ for $r > n$ and $\phi_m(q) \ge \phi_\infty(q)$ for $m \ge 0$,
 \[
   q^n \sum_{r,s \ge 0} |B_{n,q}(r, s)|
   \le \frac{2 q^{n - \binom{n+1}{2}}}{\phi_\infty(q)^2} \sum_{r=0}^n q^{-\binom{r}{2}}
@@ -465,7 +465,7 @@ yielding the stated total variation limit for $n - g_n$. Finally, for any fixed 
   q^n\bigl(\E[R_n^a S_n^b] - \E[R_\infty^a]\E[S_\infty^b]\bigr)
   \xrightarrow{n\to\infty} -\frac{1}{q - 1}\left(\sum_{r=0}^\infty r^a D_q(r)\right)\left(\sum_{s=0}^\infty s^b D_q(s)\right),
 \]
-so $\E[R_n^a S_n^b] = \E[R_\infty^a]\E[S_\infty^b] + O_q(q^{-n})$. In particular, $\E[g_n] = n - \E[R_n + S_n] = n - 2\mu_q + O_q(q^{-n})$ and $\Var(g_n) = \Var(R_n + S_n) = 2\sigma_q^2 + O_q(q^{-n})$.
+so $\E[R_n^a S_n^b] = \E[R_\infty^a]\E[S_\infty^b] + O_q(q^{-n})$. In particular, $g_n - n = -(R_n + S_n)$ converges in total variation to $-(R_\infty + S_\infty)$ (while the uncentered genus satisfies $g_n \to +\infty$ in probability), with $\E[g_n] = n - 2\mu_q + O_q(q^{-n})$ and $\Var(g_n) = 2\sigma_q^2 + O_q(q^{-n})$.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:allgenus} (Question 1)}\label{sec:thm3}
@@ -595,10 +595,10 @@ Multiplying by $q^{-d^2/2}$ and applying $d^2/2 + (k - |d|)/2 = k/2 + \binom{|d|
 
 \section{Proof of Theorem~\ref{thm:superchar} (Question 3)}\label{sec:thm4}
 
-Recall from Diaconis and Isaacs~\cite[Theorem~2.2]{DI08} that if $(\mathcal{K}, \mathcal{X})$ is a supercharacter theory of a finite group $G$, then the superclass sums $z_K := \sum_{g \in K} g$ ($K \in \mathcal{K}$) span a subalgebra of the center $Z(\mathbb{C}[G])$. In particular, the coefficient $[h] z_K^2 = |\{(u, v) \in K^2 : uv = h\}|$ must be constant as $h$ ranges over any single superclass $L \in \mathcal{K}$.
+Recall from Diaconis and Isaacs~\cite[Theorem~2.2(b)]{DI08} that if $(\mathcal{K}, \mathcal{X})$ is a supercharacter theory of a finite group $G$, then the superclass sums $z_K := \sum_{g \in K} g$ ($K \in \mathcal{K}$) span a subalgebra of the center $Z(\mathbb{C}[G])$. In particular, the coefficient $[h] z_K^2 = |\{(u, v) \in K^2 : uv = h\}|$ must be constant as $h$ ranges over any single superclass $L \in \mathcal{K}$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:superchar}]
-\emph{Positive cases.} When $n = 1$, $\GL_1(\Fq) = \Fq^\times$ is abelian with $K_1 = \{1\}$ and $K_0 = \Fq^\times \setminus \{1\}$. This forms a supercharacter theory paired with $\mathcal{X} = \{\{\mathbf{1}\}, \Irr(\Fq^\times) \setminus \{\mathbf{1}\}\}$, since the regular character minus $\mathbf{1}$ takes value $-1$ on $K_0$ and $q - 2$ on $K_1$. When $(n, q) = (2, 2)$, $\GL_2(\mathbb{F}_2) \cong S_3$, and $K_2 = \{I\}$, $K_1$ (the $3$ involutions), $K_0$ (the $2$ elements of order $3$) are precisely the conjugacy classes of $S_3$, giving the classical (finest) supercharacter theory.
+\emph{Positive cases.} When $(n, q) = (1, 2)$, $\GL_1(\mathbb{F}_2) = \{1\}$ is the trivial group, so $\mathcal{K}_{1,2} = \{K_1\} = \{\{1\}\}$, which forms the unique one-block supercharacter theory paired with $\mathcal{X} = \{\{\mathbf{1}\}\}$. When $n = 1$ and $q \ge 3$, $\GL_1(\Fq) = \Fq^\times$ is abelian with two nonempty blocks $K_1 = \{1\}$ and $K_0 = \Fq^\times \setminus \{1\}$. This forms a supercharacter theory paired with $\mathcal{X} = \{\{\mathbf{1}\}, \Irr(\Fq^\times) \setminus \{\mathbf{1}\}\}$, since the regular character minus $\mathbf{1}$ is nonzero and takes value $-1$ on $K_0$ and $q - 2$ on $K_1$. When $(n, q) = (2, 2)$, $\GL_2(\mathbb{F}_2) \cong S_3$, and $K_2 = \{I\}$, $K_1$ (the $3$ involutions), $K_0$ (the $2$ elements of order $3$) are precisely the conjugacy classes of $S_3$, giving the classical (finest) supercharacter theory.
 
 \emph{Case $n = 2$, $q \ge 3$.} Let $z_1 = \sum_{u \in K_1} u$. We compare $[h] z_1^2$ for two distinct elements of $K_0$:
 \begin{itemize}
@@ -638,18 +638,18 @@ Now compare two elements of $K_{n-2}$:
     \beta_3 = \frac{a_1}{\Delta}, \qquad
     \alpha_3 = -\frac{b_1 + \alpha_2 a_1 b_2}{\Delta},
   \]
-  which automatically satisfies the invertibility conditions $1 + \alpha(a) = \Delta/(\Delta - a_2 b_2) \neq 0$ and $1 + \beta(b) = (\Delta - a_2 b_2)/\Delta \neq 0$, as well as $\det\binom{\alpha}{\beta} = \Delta^{-1} \neq 0$. Scaling $(a, b) \mapsto (\lambda a, \mu b)$ induces $(\alpha, \beta) \mapsto (\lambda^{-1}\alpha, \mu^{-1}\beta)$ and leaves $(u, v)$ invariant, while the lines $[a] = \im(u - I)$ and $[b] = \im(v - I)$ are uniquely recovered from $(u, v)$. Thus $[h_2] z_{n-1}^2$ equals the number of ordered pairs $([a], [b]) \in \mathbb{P}^1(\Fq)^2$ such that $a_1 b_2 \neq a_2 b_1$ and $a_1 b_2 \neq a_2(b_1 + b_2)$. Each condition forbids $q + 1$ pairs (the diagonal $[a] = [b]$ and the graph of $T = \binom{1\ 1}{0\ 1}$), and these two sets intersect only at $([(1:0)], [(1:0)])$. By inclusion-exclusion, $[h_2] z_{n-1}^2 = (q + 1)^2 - (2q + 1) = q^2$ (\texttt{superchar\_j3\_count\_identity}).
+  which automatically satisfies the invertibility conditions $1 + \alpha(a) = \Delta/(\Delta - a_2 b_2) \neq 0$ and $1 + \beta(b) = (\Delta - a_2 b_2)/\Delta \neq 0$, as well as $\det\begin{pmatrix}\alpha_2 & \alpha_3 \\ \beta_2 & \beta_3\end{pmatrix} = \Delta^{-1} \neq 0$. Scaling $(a, b) \mapsto (\lambda a, \mu b)$ induces $(\alpha, \beta) \mapsto (\lambda^{-1}\alpha, \mu^{-1}\beta)$ and leaves $(u, v)$ invariant, while the lines $[a] = \im(u - I)$ and $[b] = \im(v - I)$ are uniquely recovered from $(u, v)$. Thus $[h_2] z_{n-1}^2$ equals the number of ordered pairs $([a], [b]) \in \mathbb{P}^1(\Fq)^2$ such that $a_1 b_2 \neq a_2 b_1$ and $a_1 b_2 \neq a_2(b_1 + b_2)$. Each condition forbids $q + 1$ pairs (the diagonal $[a] = [b]$ and the set $\{([Tb], [b]) : [b] \in \mathbb{P}^1(\Fq)\}$ with $T = \begin{pmatrix}1 & 1 \\ 0 & 1\end{pmatrix}$), and these two sets intersect only at $([(1:0)], [(1:0)])$. By inclusion-exclusion, $[h_2] z_{n-1}^2 = (q + 1)^2 - (2q + 1) = q^2$ (\texttt{superchar\_j3\_count\_identity}).
 \end{itemize}
 Since $q^2 \neq q^2 - 1$ for every $q \ge 2$ (\texttt{superchar\_gln\_gap}), we have $z_{n-1}^2 \notin \spn\{z_0, \dots, z_n\}$, proving Theorem~\ref{thm:superchar}.
 \end{proof}
 
 \section{Numerical Summary}\label{sec:tables}
 
-Tables~\ref{tab:constants}, \ref{tab:tv}, and~\ref{tab:theta} display representative high-precision values computed by \texttt{scripts/hp\_check.py} (50-digit \texttt{mpmath} arithmetic) and checked cell-by-cell by \texttt{scripts/check\_tex\_parity.py}.
+Tables~\ref{tab:constants}, \ref{tab:tv}, and~\ref{tab:theta} display representative high-precision values computed by \texttt{scripts/hp\_check.py} at 50 decimal digits of working precision via \texttt{mpmath}, saved to \texttt{hp\_results.json} at 22 significant digits, and rounded directly to 10 decimal places (8 decimal places for the relative errors in Table~\ref{tab:theta}). Every displayed cell is checked against \texttt{hp\_results.json} by \texttt{scripts/check\_tex\_parity.py}.
 
 \begin{table}[ht]
 \centering
-\caption{Limiting constants for $q \in \{2, 3, 4, 5\}$ (50-digit \texttt{mpmath}, rounded to 10 significant digits).}\label{tab:constants}
+\caption{Limiting constants for $q \in \{2, 3, 4, 5\}$ (50-digit \texttt{mpmath}, rounded directly to 10 decimal places).}\label{tab:constants}
 \small
 \begin{tabular}{ccccccc}
 \toprule
@@ -683,30 +683,33 @@ Limit & $0.1667971277$ & $0.3137412232$ & $0.3160559600$ \\
 
 \begin{table}[ht]
 \centering
-\caption{Uniform all-genus ratio $N_{n,g}(q) / \bigl(q^{(n+g)^2/2}/|\GL_g(\Fq)|\bigr)$ versus Jacobi theta limits for $q = 2$.}\label{tab:theta}
-\begin{tabular}{cccccc}
+\caption{Uniform all-genus ratio $N_{n,g}(q) / \bigl(q^{(n+g)^2/2}/|\GL_g(\Fq)|\bigr)$ versus the finite factor $\Theta_2(k)$ and the Jacobi theta limit ($k \to \infty$) for $q = 2$.}\label{tab:theta}
+\small
+\begin{tabular}{ccccccc}
 \toprule
-$n$ & $g$ & $k = n - g$ & Observed ratio & Target ($\vartheta_3$ or $\vartheta_2$) & Relative error \\
+$n$ & $g$ & $k = n - g$ & Observed ratio & $\Theta_2(k)$ & Limit ($\vartheta_3$ or $\vartheta_2$) & Rel.\ err.\ to limit \\
 \midrule
-$8$ & $0$ & $8$ & $1.5019302070$ & $1.5078201300$ & $0.00390625$ \\
-$10$ & $0$ & $10$ & $1.5063476490$ & $1.5078201300$ & $0.00097656$ \\
-$12$ & $0$ & $12$ & $1.5074520100$ & $1.5078201300$ & $0.00024414$ \\
-$9$ & $0$ & $9$ & $1.5000118170$ & $1.5029472610$ & $0.00195312$ \\
-$11$ & $0$ & $11$ & $1.5022134000$ & $1.5029472610$ & $0.00048828$ \\
-$10$ & $5$ & $5$ & $0.6900403601$ & $1.5029472610$ & $0.54087500$ \\
-$12$ & $6$ & $6$ & $0.8704802299$ & $1.5078201300$ & $0.42269000$ \\
-$12$ & $4$ & $8$ & $1.1637005610$ & $1.5078201300$ & $0.22822300$ \\
-$11$ & $5$ & $6$ & $0.8772305277$ & $1.5078201300$ & $0.41821300$ \\
+$8$ & $0$ & $8$ & $1.5019302075$ & $1.1449484408$ & $1.5078201299$ & $0.00390625$ \\
+$10$ & $0$ & $10$ & $1.5063476493$ & $1.3149506018$ & $1.5078201299$ & $0.00097656$ \\
+$12$ & $0$ & $12$ & $1.5074520097$ & $1.4083602495$ & $1.5078201299$ & $0.00024414$ \\
+$9$ & $0$ & $9$ & $1.5000118174$ & $1.2370419752$ & $1.5029472613$ & $0.00195312$ \\
+$11$ & $0$ & $11$ & $1.5022134003$ & $1.3640832339$ & $1.5029472613$ & $0.00048828$ \\
+$10$ & $5$ & $5$ & $0.6900403601$ & $0.6756809668$ & $1.5029472613$ & $0.54087520$ \\
+$12$ & $6$ & $6$ & $0.8704802299$ & $0.8637985270$ & $1.5078201299$ & $0.42268961$ \\
+$12$ & $4$ & $8$ & $1.1637005615$ & $1.1449484408$ & $1.5078201299$ & $0.22822322$ \\
+$11$ & $5$ & $6$ & $0.8772305277$ & $0.8637985270$ & $1.5078201299$ & $0.41821275$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Conclusion}\label{sec:conclusion}
 
-All three open questions of Lewis and Morales~\cite{LM16} on two-factor regular elliptic factorizations in $\GL_n(\Fq)$ are resolved unconditionally: Theorems~\ref{thm:separated} and~\ref{thm:limit} hold for every prime power $q \ge 2$ and every integer $n \ge 2$ (and also for $n = 1$ when $q \ge 3$, where regular elliptic elements exist); Theorem~\ref{thm:allgenus} establishes explicit non-asymptotic bounds and uniform all-genus Jacobi theta asymptotics for every prime power $q \ge 2$ and every integer $n \ge 2$ (with $n = 1, q \ge 3$ given directly by $a_{0,0}(q) = 0$ and $a_{0,1}(q) = a_{1,0}(q) = 1$); and Theorem~\ref{thm:superchar} classifies all prime powers $q \ge 2$ and integers $n \ge 1$ for which the fixed-space dimension partition yields a supercharacter theory, namely $n = 1$ and $(n, q) = (2, 2)$.
+All three open questions of Lewis and Morales~\cite{LM16} on two-factor regular elliptic factorizations in $\GL_n(\Fq)$ are resolved unconditionally: Theorems~\ref{thm:separated} and~\ref{thm:limit} hold for every prime power $q \ge 2$ and every integer $n \ge 2$ (and also for $n = 1$ when $q \ge 3$, assuming $c \ne 1$); Theorem~\ref{thm:allgenus} establishes explicit non-asymptotic bounds and uniform all-genus Jacobi theta asymptotics for every prime power $q \ge 2$ and every integer $n \ge 2$ (with $n = 1, q \ge 3$ given directly by $a_{0,0}(q) = q - 3$ and $a_{0,1}(q) = a_{1,0}(q) = 1$); and Theorem~\ref{thm:superchar} classifies all prime powers $q \ge 2$ and integers $n \ge 1$ for which the fixed-space dimension partition yields a supercharacter theory, namely $n = 1$ and $(n, q) = (2, 2)$.
 
 \begin{thebibliography}{9}\raggedright
 \bibitem{DI08} P.~Diaconis and I.~M.~Isaacs, Supercharacters and superclasses for algebra groups, \emph{Trans.\ Amer.\ Math.\ Soc.}\ \textbf{360} (2008), no.~5, 2359-2392.
+\bibitem{FS16} J.~Fulman and D.~Stanton, On the distribution of the number of fixed vectors for the finite classical groups, \emph{Ann.\ Comb.}\ \textbf{20} (2016), no.~4, 755-773 (arXiv:1505.06383, doi:10.1007/s00026-016-0336-7).
+\bibitem{HLR17} J.~Huang, J.~B.~Lewis, and V.~Reiner, Absolute order in general linear groups, \emph{J.\ Lond.\ Math.\ Soc.}\ (2) \textbf{95} (2017), no.~1, 223-247 (arXiv:1506.03332).
 \bibitem{LM16} J.~B.~Lewis and A.~H.~Morales, $\GL_n(\Fq)$-analogues of factorization problems in the symmetric group, \emph{European J.\ Combin.}\ \textbf{58} (2016), 75-95 (arXiv:1511.00711v2, doi:10.1016/j.ejc.2016.05.004).
 \bibitem{LRS} J.~B.~Lewis, V.~Reiner, and D.~Stanton, Reflection factorizations of Singer cycles, \emph{J.\ Algebraic Combin.}\ \textbf{40} (2014), no.~3, 663-691.
 \end{thebibliography}
@@ -719,20 +722,20 @@ This appendix separates what is proved analytically, what is checked computation
 \begin{enumerate}
   \item \emph{Purely analytical proofs.} Theorems~\ref{thm:separated}, \ref{thm:limit}, \ref{thm:allgenus}, and \ref{thm:superchar} and Lemmas~\ref{lem:cn} and~\ref{lem:euler} are proved analytically in Sections~\ref{sec:thm1} through~\ref{sec:thm4}, using~\cite[Theorem~1.2]{LM16}, Euler's $q$-series identity, Fubini's theorem, dominated convergence in $\ell^1(\mathbb{Z}_{\ge 0}^2)$, and~\cite[Theorem~2.2]{DI08}.
 
-  \item \emph{Exact zero-float script (\texttt{scripts/verify\_zero\_float.py}).} Passes AST purity check \texttt{(0, 0, 0)} (zero \texttt{float()} calls, zero float literals, zero banned numerical imports). Uses only exact integers, \texttt{fractions.Fraction}, and symbolic \texttt{sympy}. Verifies:
+  \item \emph{Exact zero-float script (\texttt{scripts/verify\_zero\_float.py}).} Passes static AST check \texttt{(0, 0, 0)} (zero \texttt{float()} calls, zero float literals, zero banned numerical imports; all arithmetic uses exact \texttt{int}, \texttt{fractions.Fraction}, and symbolic \texttt{sympy}). Uses only exact integers, \texttt{fractions.Fraction}, and symbolic \texttt{sympy}. Verifies:
   \begin{itemize}
     \item 5 symbolic polynomial identities (exponent cancellations, step-difference factorization, linear $q^{-n}$ telescoping);
     \item exhaustive brute-force enumeration of~\eqref{eq:LM12} and Theorem~\ref{thm:separated} in $\GL_2(\mathbb{F}_2)$ (order $6$), $\GL_2(\mathbb{F}_3)$ (order $48$), and $\GL_3(\mathbb{F}_2)$ (order $168$);
     \item exact agreement between Theorem~\ref{thm:separated} and~\eqref{eq:LM12}, nonnegativity, and sum-to-$1$ across 401 $(q, n, r, s)$ tuples ($q \in \{2, 3, 4, 5\}$; $2 \le n \le 7$ for $q = 2$, $1 \le n \le 7$ for $q = 3$, and $1 \le n \le 6$ for $q \in \{4, 5\}$), including 122 genus-$0$ checks;
-    \item 1716 exact checks of $0 < c_n(t, u) \le c_n(t, u - 1) \le 1$ and $1 - c_n(t, u) \le \frac{q}{(q-1)^2}(q^t - 1)(q^u - 1) q^{-n}$;
-    \item exact covariance $\Cov(q^{R_n}, q^{S_n}) = -(q - 1)/(q^n - q)$ for $q \in \{2, 3, 4, 5\}, 2 \le n \le 5$, and Galois numbers $G_q(m)$ for $q \in \{2, 3\}, 0 \le m \le 3$;
+    \item for $q \in \{2, 3, 4, 5\}$, $2 \le n \le 12$, and all admissible $0 \le t, u < n$ with $t + u \le n$: 1716 total coefficient checks ($c_1(0, 0) = 1$ also checked directly for $q \in \{2, 3, 4, 5\}$), consisting of 308 tuples with $u = 0$ (checking $c_n(t, 0) = 1$), 1408 tuples with $u \ge 1$ (checking $0 < c_n(t, u) \le c_n(t, u - 1) \le 1$, strict when $t \ge 1$), and 1144 tuples with $t, u \ge 1$ (checking $1 - c_n(t, u) \le \frac{q}{(q-1)^2}(q^t - 1)(q^u - 1) q^{-n}$);
+    \item exact covariance $\Cov(q^{R_n}, q^{S_n}) = -(q - 1)/(q^n - q)$ for $q \in \{2, 3, 4, 5\}, 2 \le n \le 5$; Galois numbers $G_q(m)$ for $q \in \{2, 3\}, 0 \le m \le 3$; dimension-one counts $a_{0,0}(q) = q - 3$, $a_{0,1}(q) = a_{1,0}(q) = 1$ for $q \in \{3, 4, 5, 7\}$; and the general finite-$n$ mixed $q$-moment formula (including boundary terms) across 324 $(q, n, m, k)$ tuples;
     \item exact Theorem~\ref{thm:superchar} counts: full $z_1^2$ multiplication tables in $\GL_2(\mathbb{F}_2)$, $\GL_2(\mathbb{F}_3)$, $\GL_2(\mathbb{F}_5)$; rank-$1$ factorization counts $[c_2 \oplus I_{n-2}] z_{n-1}^2 = q^2 - 1$ and $[J_3(1) \oplus I_{n-3}] z_{n-1}^2 = q^2$ in $\GL_3(\mathbb{F}_2)$, $\GL_3(\mathbb{F}_3)$, $\GL_3(\mathbb{F}_5)$, $\GL_4(\mathbb{F}_2)$; and the $J_3(1)$ line-pair parametrization bijection for $p \in \{2, 3, 5, 7\}$.
   \end{itemize}
   Output \texttt{summary.json} contains zero floats and reproduces identically under \texttt{--check}.
 
-  \item \emph{High-precision check (\texttt{scripts/hp\_check.py}) and tests (\texttt{tests/test\_suite.py}).} Computes all constants and tables in Section~\ref{sec:tables} at 50 decimal digits via \texttt{mpmath} (verifying $\sum_{r=0}^{14} p_q(r) = 1$ to $10^{-45}$ and verifying the explicit bound $|a_{r,s}/T - 1| \le C_q q^{-g-\min(r,s)}$ for $q \in \{2, 3, 4, 5\}$, $2 \le n \le 10$, $0 \le r, s \le n - 1$). The \texttt{pytest -W error} suite executes 26 tests with zero warnings.
+  \item \emph{High-precision check (\texttt{scripts/hp\_check.py}) and tests (\texttt{tests/test\_suite.py}).} Computes all constants and tables in Section~\ref{sec:tables} at 50 decimal digits via \texttt{mpmath} (verifying $\sum_{r=0}^{14} p_q(r) = 1$ to $10^{-45}$ and verifying the explicit bound $|a_{r,s}/T - 1| \le C_q q^{-g-\min(r,s)}$ across all 1056 admissible tuples with $q \in \{2, 3, 4, 5\}$, $2 \le n \le 10$, $0 \le r, s \le n - 1$, and $r + s \le n$, i.e., $g \ge 0$). The \texttt{pytest -W error} suite executes 29 tests with zero warnings.
 
-  \item {\raggedright\emph{Pure-\texttt{Init} Lean 4.36.0 module.} File {\small\texttt{lean/EllipticFactorizations.lean}}: zero Mathlib, zero \texttt{Classical.choice}, zero \texttt{sorry}, zero \texttt{native\_decide}, compiled with \texttt{warningAsError = true} and independently re-checked via\linebreak[1] {\small\texttt{lake env leanchecker --fresh EllipticFactorizations}}. It formalizes only the exact integer polynomial identities, monotonicity/exponent inequalities, and finite-case arithmetic checks listed verbatim below (not real limits, dominated convergence, or Euler's infinite product identity).\par}
+  \item {\raggedright\emph{Pure-\texttt{Init} Lean 4.36.0 module.} File {\small\texttt{lean/EllipticFactorizations.lean}}: zero Mathlib, zero \texttt{Classical.choice}, zero \texttt{sorry}, zero \texttt{native\_decide}, compiled with \texttt{warningAsError = true} and independently re-checked via\linebreak[1] {\small\texttt{lake env leanchecker --fresh EllipticFactorizations}}. It formalizes only the exact integer polynomial identities, monotonicity/exponent inequalities, and finite-case arithmetic checks whose 44 declaration names are listed verbatim below (their formal Lean propositions reside in \texttt{lean/EllipticFactorizations.lean}) (not real limits, dominated convergence, or Euler's $q$-series identity, which is invoked as a standard input).\par}
 
   \begin{itemize}\raggedright\small
     \item \emph{Axioms} \texttt{[propext, Quot.sound]} (27 declarations):
