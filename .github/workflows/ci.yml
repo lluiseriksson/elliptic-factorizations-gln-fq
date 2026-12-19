@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install sympy mpmath pytest
+
+      - name: Verify exact zero-float script and reproducibility
+        run: |
+          python3 scripts/verify_zero_float.py --check
+          python3 scripts/hp_check.py --check
+
+      - name: Run pytest suite
+        run: pytest -v -W error tests/test_suite.py
+
+      - name: Check TeX parity and formatting hygiene
+        run: python3 scripts/check_tex_parity.py
+
+      - name: Verify SHA256SUMS
+        run: sha256sum -c SHA256SUMS
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build Lean proofs and run leanchecker
+        working-directory: lean
+        run: |
+          lake build
+          lake env leanchecker --fresh EllipticFactorizations

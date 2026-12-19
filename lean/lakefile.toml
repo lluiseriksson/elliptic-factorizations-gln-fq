@@ -1,0 +1,7 @@
+name = "elliptic-factorizations-gln-fq"
+defaultTargets = ["EllipticFactorizations"]
+
+[[lean_lib]]
+name = "EllipticFactorizations"
+globs = ["EllipticFactorizations", "AuditAxioms"]
+leanOptions = { warningAsError = true }

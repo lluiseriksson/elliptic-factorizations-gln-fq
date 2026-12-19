@@ -1,0 +1,746 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Irr}{\mathrm{Irr}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\dTV}{d_{\mathrm{TV}}}
+\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\spn}{\mathrm{span}}
+
+\title{Limiting Distribution, Uniform All-Genus Asymptotics, and Supercharacter Obstructions for Two-Factor Regular Elliptic Factorizations in $\GL_n(\Fq)$}
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lewis and Morales (\emph{European J.\ Combin.}\ \textbf{58} (2016), 75-95) derived an exact generating function for the number $a_{r,s}(q)$ of factorizations $c = u v$ of a regular elliptic element $c \in \GL_n(\Fq)$ into two factors with fixed-space dimensions $r = \dim \ker(u - I)$ and $s = \dim \ker(v - I)$, defined the genus of such a factorization by $g = n - r - s$, proved the fixed-genus growth rate $\Theta(q^{(n+g)^2/2}/|\GL_g(\Fq)|)$, and posed three open questions: (1) the asymptotic growth rate of genus-$g$ factorizations when $g$ grows with $n$ (such as $g = \alpha n$ for $\alpha \in (0,1)$); (2) the limiting distribution and higher moments of the genus of a random factorization ($u$ uniform in $\GL_n(\Fq)$, $v = u^{-1} c$); and (3) whether partitioning $\GL_n(\Fq)$ by fixed-space dimension yields a supercharacter theory.
+
+We resolve all three questions unconditionally. Starting from the Lewis and Morales generating function, we establish a separated exact expansion for $a_{r,s}(q)/|\GL_n(\Fq)|$ with no cross-term in the summation exponent for every prime power $q \ge 2$ and every integer $n \ge 2$ (and also for $n = 1$ when $q \ge 3$, where regular elliptic elements exist). From this expansion we prove:
+\begin{enumerate}
+  \item \emph{Question 2.} For every fixed prime power $q \ge 2$, the pair $(R_n, S_n) = (\dim\ker(u - I), \dim\ker(v - I))$ converges in total variation as $n \to \infty$ to a pair $(R_\infty, S_\infty)$ of independent copies of the limiting nullity law $p_q(r) = q^{-r^2}\phi_\infty(q)/\phi_r(q)^2$, where $\phi_m(q) = \prod_{k=1}^m (1 - q^{-k})$ and $\phi_\infty(q) = \prod_{k=1}^\infty (1 - q^{-k})$. In particular, the co-genus $n - g_n = R_n + S_n$ converges in total variation to $R_\infty + S_\infty$. We determine all exact finite-$n$ $q$-moments in terms of Galois numbers $G_q(m) = \sum_{t=0}^m \binom{m}{t}_q$, prove the exact covariance $\Cov(q^{R_n}, q^{S_n}) = -(q - 1)/(q^n - q)$ for all $n \ge 2$, identify the exact signed $q^{-n}$ correction measure, and obtain the sharp total variation limit $\lim_{n\to\infty} q^n \dTV((R_n, S_n), (R_\infty, S_\infty)) = 2\phi_\infty(q)^2/(q - 1)$.
+  \item \emph{Question 1.} For every prime power $q \ge 2$ and every integer $n \ge 2$, we establish an explicit non-asymptotic pointwise estimate for $a_{r,s}(q)$ across all $0 \le r, s \le n - 1$ with $g = n - r - s \ge 0$, and deduce a single uniform asymptotic formula for the total count $N_{n,g}(q) = \sum_{r+s=n-g} a_{r,s}(q)$ valid across all $0 \le g \le n$ with relative error $O_q(q^{-(n+g)/2})$ (for $n = 1, q \ge 3$, directly $a_{0,0}(q) = 0$ and $a_{0,1}(q) = a_{1,0}(q) = 1$). Whenever $n - g \to \infty$ (covering fixed $g \ge 0$, linear genus $g = \alpha n$ with $\alpha \in (0,1)$, and $g = n - \omega(1)$), the ratio $N_{n,g}(q) / (q^{(n+g)^2/2}/|\GL_g(\Fq)|)$ converges to the Jacobi theta constant $\vartheta_3(0, q^{-2})$ for $n - g$ even and $\vartheta_2(0, q^{-2})$ for $n - g$ odd.
+  \item \emph{Question 3.} For every prime power $q \ge 2$ and every integer $n \ge 1$, the partition $\mathcal{K}_{n,q} = \{K_0, \dots, K_n\}$ of $\GL_n(\Fq)$ by fixed-space dimension forms the superclasses of a supercharacter theory if and only if $n = 1$ or $(n, q) = (2, 2)$, proved directly by showing that the square of the superclass sum $z_{n-1}$ fails to lie in $\spn\{z_0, \dots, z_n\}$ in all other cases.
+\end{enumerate}
+
+The main proofs of Theorems~\ref{thm:separated}, \ref{thm:limit}, \ref{thm:allgenus}, and \ref{thm:superchar} are analytic and algebraic, taking the generating function of Lewis and Morales and Euler's $q$-series identities as inputs. Separate computational layers provide supporting checks: an exact zero-float script (\texttt{scripts/verify\_zero\_float.py}) checks finite instances and symbolic polynomial identities, a 50-digit \texttt{mpmath} script (\texttt{scripts/hp\_check.py}) checks numerical tables and constants, and a Pure-\texttt{Init} Lean 4.36.0 module (\texttt{lean/EllipticFactorizations.lean}) formalizes 44 algebraic identities, exponent inequalities, and finite-case arithmetic checks using only axioms contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$. Real limits, dominated convergence, and Euler's infinite product identity are proved analytically here rather than in Lean.
+\end{abstract}
+
+\section{Introduction}
+
+Let $q \ge 2$ be a prime power and let $G_n = \GL_n(\Fq)$. An element $c \in G_n$ is \emph{regular elliptic} if its characteristic polynomial is irreducible over $\Fq$. Regular elliptic elements exist for every prime power $q \ge 2$ and every integer $n \ge 2$, and also for $n = 1$ when $q \ge 3$ (the elements of $\Fq^\times \setminus \{1\}$); for $(n, q) = (1, 2)$, $G_1 = \{1\}$ has no non-identity element and hence no regular elliptic element. Following Lewis and Morales~\cite{LM16}, for a fixed regular elliptic element $c \in G_n$ and nonnegative integers $r, s$, let $a_{r,s}(q)$ denote the number of ordered pairs $(u, v) \in G_n^2$ such that
+\[
+  c = u v, \qquad \dim \ker(u - I) = r, \qquad \dim \ker(v - I) = s.
+\]
+The \emph{genus} of such a factorization is defined by $g := n - r - s$. Note that $a_{r,s}(q)$ is independent of the choice of regular elliptic element $c$, since the counts depend only on central character values of the Gelfand-Graev and unipotent hook characters~\cite{LM16}. Moreover, $a_{r,s}(q) = 0$ whenever $r + s > n$ (equivalently $g < 0$), because for any $u, v \in G_n$ with $uv = c$,
+\[
+  \dim \ker(u - I) + \dim \ker(v - I) \le n + \dim \ker(uv - I) = n,
+\]
+as $\ker(u - I) \cap \ker(v - I) \subseteq \ker(c - I) = \{0\}$.
+
+Let $(a; z)_m := \prod_{k=0}^{m-1} (1 - a z^k)$ denote the $q$-Pochhammer symbol (with empty product $1$), and let
+\[
+  [m]!_q := \frac{(q; q)_m}{(1 - q)^m} = \prod_{k=1}^m \frac{q^k - 1}{q - 1}, \qquad
+  [m]_q := \frac{q^m - 1}{q - 1}, \qquad
+  \binom{m}{t}_q := \frac{[m]!_q}{[t]!_q [m - t]!_q}.
+\]
+Lewis and Morales~\cite[Theorem~1.2]{LM16} proved the following exact generating function for every prime power $q \ge 2$ and every integer $n \ge 2$ (and also for $n = 1$ when $q \ge 3$):
+\begin{multline}\label{eq:LM12}
+  \frac{1}{|G_n|} \sum_{r,s \ge 0} a_{r,s}(q)\, x^r y^s
+  = \frac{(x; q^{-1})_n}{(q; q)_n} + \frac{(y; q^{-1})_n}{(q; q)_n} \\
+  + \sum_{\substack{0 \le t, u \le n - 1 \\ t + u \le n}}
+    q^{tu - t - u}\,
+    \frac{[n - t - 1]!_q [n - u - 1]!_q}{[n - 1]!_q [n - t - u]!_q}\,
+    \frac{q^n - q^t - q^u + 1}{q - 1}\,
+    \frac{(x; q^{-1})_t}{(q; q)_t}\,\frac{(y; q^{-1})_u}{(q; q)_u}.
+\end{multline}
+Using~\eqref{eq:LM12}, they proved that for fixed $g \ge 0$ and fixed $q$, the total number of genus-$g$ factorizations $N_{n,g}(q) := \sum_{r+s=n-g} a_{r,s}(q)$ satisfies $N_{n,g}(q) = \Theta(q^{(n+g)^2/2}/|\GL_g(\Fq)|)$ as $n \to \infty$~\cite[Theorem~5.1]{LM16}. At the end of~\cite{LM16}, they posed three open questions:
+\begin{itemize}
+  \item \emph{Question 1.} What is the asymptotic growth rate of $N_{n,g}(q)$ when $g$ grows with $n$, for example when $g = \alpha n$ with $\alpha \in (0, 1)$?
+  \item \emph{Question 2.} Choosing $u$ uniformly at random in $\GL_n(\Fq)$ and setting $v = u^{-1} c$, what is the limiting distribution of the genus $g_n = n - R_n - S_n$ (where $R_n = \dim\ker(u - I)$ and $S_n = \dim\ker(v - I)$) as $n \to \infty$, and what are its higher moments?
+  \item \emph{Question 3.} Does the grouping of elements of $\GL_n(\Fq)$ by fixed-space dimension correspond to a supercharacter theory for $\GL_n(\Fq)$?
+\end{itemize}
+
+\subsection{Main Results and Scope}
+
+Throughout this paper, we set
+\[
+  \phi_m(q) := (q^{-1}; q^{-1})_m = \prod_{k=1}^m (1 - q^{-k}) \quad (m \ge 0),
+  \qquad
+  \phi_\infty(q) := \prod_{k=1}^\infty (1 - q^{-k}) \in (0, 1),
+\]
+and define the limiting probability mass function on $\mathbb{Z}_{\ge 0}$ by
+\begin{equation}\label{eq:pq}
+  p_q(r) := \frac{q^{-r^2}\,\phi_\infty(q)}{\phi_r(q)^2} \qquad (r \in \mathbb{Z}_{\ge 0}).
+\end{equation}
+We write $G_q(m) := \sum_{t=0}^m \binom{m}{t}_q$ for the $m$-th Galois number (the total number of subspaces of $\Fq^m$). Our domain hypothesis for Theorems~\ref{thm:separated} and~\ref{thm:limit} is: \emph{every prime power $q \ge 2$ and every integer $n \ge 2$ (and also $n = 1$ when $q \ge 3$, where regular elliptic elements exist)}. In Theorem~\ref{thm:allgenus}, the explicit non-asymptotic bounds are stated for all prime powers $q \ge 2$ and all integers $n \ge 2$ (the case $n = 1, q \ge 3$ is trivial and noted separately: $a_{0,0}(q) = 0$ and $a_{0,1}(q) = a_{1,0}(q) = 1$). Theorem~\ref{thm:superchar} covers all prime powers $q \ge 2$ and all integers $n \ge 1$.
+
+\begin{theorem}[Separated Exact Expansion]\label{thm:separated}
+For every prime power $q \ge 2$, every integer $n \ge 2$ (and also $n = 1$ when $q \ge 3$), and all integers $r, s \ge 0$ with $g := n - r - s \ge 0$, define
+\begin{equation}\label{eq:cn}
+  c_n(t, u) := \frac{\phi_{n-t-1}(q)\,\phi_{n-u-1}(q)}{\phi_{n-1}(q)\,\phi_{n-t-u}(q)}
+  \bigl(1 - q^{t-n} - q^{u-n} + q^{-n}\bigr)
+\end{equation}
+for $0 \le t, u \le n - 1$ with $t + u \le n$, and define
+\begin{equation}\label{eq:wr}
+  w_r(t) := \frac{(-1)^{t-r}\,q^{-r^2 - r(t-r) - \binom{t-r+1}{2}}}{\phi_r(q)\,\phi_{t-r}(q)} \qquad (t \ge r),
+\end{equation}
+with $w_r(t) = 0$ for $t < r$. Then
+\begin{equation}\label{eq:thm1}
+  \Prob(R_n = r, S_n = s) = \frac{a_{r,s}(q)}{|G_n|}
+  = \sum_{\substack{r \le t \le n - 1 \\ s \le u \le n - 1 \\ t + u \le n}}
+    c_n(t, u)\, w_r(t)\, w_s(u) + B_{n,q}(r, s),
+\end{equation}
+where the boundary term is
+\begin{equation}\label{eq:boundary}
+  B_{n,q}(r, s) :=
+  \mathbf{1}_{s = 0}\,\frac{(-1)^{n-r}\,q^{-\binom{n+1}{2} - \binom{r}{2}}}{\phi_r(q)\,\phi_{n-r}(q)}
+  + \mathbf{1}_{r = 0}\,\frac{(-1)^{n-s}\,q^{-\binom{n+1}{2} - \binom{s}{2}}}{\phi_s(q)\,\phi_{n-s}(q)}.
+\end{equation}
+In particular, the summation exponent has no $tu$ cross-term, and for $r, s \ge 1$ with $r + s = n$ ($g = 0$) the sum collapses to the single term $(t, u) = (r, s)$, yielding $a_{r, n-r}(q) = (q^n - 1) q^{2r(n-r) - n}$ (while $a_{0,n}(q) = a_{n,0}(q) = 1$).
+\end{theorem}
+
+\begin{theorem}[Resolution of Question 2: Limiting Law, Exact Moments, and Sharp Rate]\label{thm:limit}
+Fix a prime power $q \ge 2$, and let $R_n = \dim\ker(u - I)$, $S_n = \dim\ker(v - I)$, and $g_n = n - R_n - S_n$ for $u$ uniform in $\GL_n(\Fq)$ and $v = u^{-1} c$ ($c$ regular elliptic).
+\begin{enumerate}
+  \item \emph{Exact $q$-moments and covariance.} For every integer $m \ge 0$ and every $n \ge \max(m, 1)$ (with $q \ge 3$ if $n = 1$), $\E[q^{m R_n}] = \E[q^{m S_n}] = G_q(m)$ exactly. For all integers $m, k \ge 1$ and all $n \ge m + k$,
+  \[
+    \E[q^{m R_n + k S_n}] = \sum_{t=0}^m \sum_{u=0}^k c_n(t, u)\binom{m}{t}_q \binom{k}{u}_q,
+  \]
+  and in particular for all $n \ge 2$, $\Cov(q^{R_n}, q^{S_n}) = -(q - 1)/(q^n - q)$. As $n \to \infty$, for all fixed $m, k \ge 1$,
+  \begin{align*}
+    \lim_{n \to \infty} \E[q^{m R_n + k S_n}] &= G_q(m) G_q(k), \\
+    \lim_{n \to \infty} q^n \bigl(\E[q^{m R_n + k S_n}] - G_q(m) G_q(k)\bigr)
+    &= -(q - 1)\,[m]_q G_q(m - 1)\,[k]_q G_q(k - 1).
+  \end{align*}
+  \item \emph{Asymptotic independence and sharp total variation rate.} As $n \to \infty$, $(R_n, S_n)$ converges in total variation to $(R_\infty, S_\infty)$, a pair of independent random variables with common law $p_q$ from~\eqref{eq:pq}. Setting $p_q(-1) := 0$ and $D_q(r) := q^{1-r} p_q(r - 1) - q^{-r} p_q(r)$, we have for every fixed $(r, s) \in \mathbb{Z}_{\ge 0}^2$:
+  \[
+    \lim_{n \to \infty} q^n \bigl(\Prob(R_n = r, S_n = s) - p_q(r) p_q(s)\bigr)
+    = -\frac{D_q(r) D_q(s)}{q - 1}.
+  \]
+  Furthermore, the exact total variation asymptotic is
+  \[
+    \lim_{n \to \infty} q^n\,\dTV\bigl((R_n, S_n), (R_\infty, S_\infty)\bigr)
+    = \frac{2\,\phi_\infty(q)^2}{q - 1}.
+  \]
+  \item \emph{Co-genus law and ordinary moments.} The co-genus $n - g_n = R_n + S_n$ converges in total variation to $R_\infty + S_\infty$, with limiting probability mass function $\Prob(R_\infty + S_\infty = k) = \sum_{r=0}^k p_q(r) p_q(k - r)$ and exact rate
+  \[
+    \lim_{n \to \infty} q^n\,\dTV(n - g_n, R_\infty + S_\infty)
+    = \frac{1}{2(q - 1)} \sum_{k=0}^\infty \left|\sum_{r=0}^k D_q(r) D_q(k - r)\right|.
+  \]
+  For all integers $a, b \ge 0$, $\E[R_n^a S_n^b] \to \E[R_\infty^a]\E[S_\infty^b]$ as $n \to \infty$; in particular $\E[g_n] = n - 2\mu_q + O_q(q^{-n})$ and $\Var(g_n) = 2\sigma_q^2 + O_q(q^{-n})$, where $\mu_q = \E[R_\infty]$ and $\sigma_q^2 = \Var(R_\infty)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Resolution of Question 1: Uniform All-Genus Asymptotics]\label{thm:allgenus}
+For every prime power $q \ge 2$, let $S_0(q) := \sum_{j=0}^\infty q^{-\binom{j}{2}}$ and define the explicit constant
+\begin{equation}\label{eq:Cq}
+  C_q := \frac{1}{\phi_\infty(q)^4}\left(1 + S_0(q)^2\left(\frac{q}{(q-1)\phi_\infty(q)^2} + \frac{q}{(q-1)\phi_\infty(q)} + \frac{2}{q-1} + 4\right)\right).
+\end{equation}
+For all integers $n \ge 2$ and all $0 \le r, s \le n - 1$ with $g = n - r - s \ge 0$, define
+\[
+  T(n, q, r, s) := \frac{q^{n^2 - r^2 - s^2}\,\phi_\infty(q)^4}{\phi_r(q)^2\,\phi_s(q)^2\,\phi_g(q)}.
+\]
+\begin{enumerate}
+  \item \emph{Explicit non-asymptotic pointwise bound.}
+  \[
+    \left|\frac{a_{r,s}(q)}{T(n, q, r, s)} - 1\right| \le C_q\,q^{-g - \min(r, s)}.
+  \]
+  \item \emph{Uniform all-genus asymptotic.} For every integer $k \ge 0$, define
+  \[
+    \Theta_q(k) := \phi_\infty(q)^4 \sum_{r=0}^k \frac{q^{-(2r - k)^2/2}}{\phi_r(q)^2\,\phi_{k - r}(q)^2},
+    \qquad
+    Q(n, g, q) := \frac{q^{(n + g)^2/2}}{|\GL_g(\Fq)|}\,\Theta_q(n - g).
+  \]
+  Then for all integers $n \ge 2$ and all $0 \le g \le n$,
+  \[
+    \left|\frac{N_{n,g}(q)}{Q(n, g, q)} - 1\right| \le \widetilde{C}_q\,q^{-(n + g)/2},
+  \]
+  where $\widetilde{C}_q := 2 C_q S_0(q) q^{1/2} / \phi_\infty(q)^4 + 2 q^{1/2} / \phi_\infty(q)^4$.
+  \item \emph{Jacobi theta limit.} Whenever $k = n - g \to \infty$ (in particular, for every fixed $g \ge 0$, every linear regime $g = \alpha n$ with $\alpha \in (0, 1)$, and every regime $g = n - \omega(1)$),
+  \[
+    \Theta_q(k) = \bigl(1 + O_q(q^{-k/2})\bigr) \cdot
+    \begin{cases}
+      \vartheta_3(0, q^{-2}) = \displaystyle\sum_{m \in \mathbb{Z}} q^{-2m^2}, & \text{if } k \text{ is even,} \\[10pt]
+      \vartheta_2(0, q^{-2}) = \displaystyle\sum_{m \in \mathbb{Z}} q^{-2(m + 1/2)^2}, & \text{if } k \text{ is odd.}
+    \end{cases}
+  \]
+  Consequently, for $g = \alpha n$ with $\alpha \in (0, 1)$ fixed, the growth rate of $N_{n,g}(q)$ is $\Theta_q(q^{(1 + 2\alpha - \alpha^2)n^2/2})$, with exact parity-dependent leading constant $\vartheta_3(0, q^{-2})/\phi_\infty(q)$ or $\vartheta_2(0, q^{-2})/\phi_\infty(q)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Resolution of Question 3: Supercharacter Obstructions]\label{thm:superchar}
+Let $q \ge 2$ be a prime power and $n \ge 1$ an integer. Partition $\GL_n(\Fq)$ into the $n + 1$ subsets $K_r := \{g \in \GL_n(\Fq) : \dim\ker(g - I) = r\}$ for $0 \le r \le n$, and let $\mathcal{K}_{n,q} := \{K_0, \dots, K_n\}$. Then $\mathcal{K}_{n,q}$ is the set of superclasses of a supercharacter theory of $\GL_n(\Fq)$ if and only if $n = 1$ or $(n, q) = (2, 2)$.
+\end{theorem}
+
+\begin{remark}[Verification scope and attribution]
+All proofs in Sections~\ref{sec:thm1} through~\ref{sec:thm4} are complete analytical and algebraic proofs starting from Lewis and Morales~\cite[Theorem~1.2]{LM16}, Euler's $q$-series identities, and the definition of supercharacter theories~\cite{DI08}. Note that Theorem~\ref{thm:separated} rewrites~\eqref{eq:LM12} into separated form; the genus-$0$ identity $a_{r, n-r}(q) = (q^n - 1)q^{2r(n-r)-n}$ already appears in~\cite{LM16,LRS} and is recovered immediately here. Note also that the exact constants $C_q$ and $\widetilde{C}_q$ in Theorem~\ref{thm:allgenus} are chosen for simplicity of proof rather than tightness, and that for $n = 1, q \ge 3$ the exact counts are directly $a_{0,0}(q) = 0$ and $a_{0,1}(q) = a_{1,0}(q) = 1$ (since $u v = c \in \Fq^\times \setminus \{1\}$ has one factor equal to $1$ if and only if the other equals $c$). The exact computational suite and Pure-\texttt{Init} Lean 4.36.0 artifact are itemized separately in Appendix~\ref{app:verify}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:separated}}\label{sec:thm1}
+
+Recall the elementary identity connecting $(q; q)_m$ and $\phi_m(q) = (q^{-1}; q^{-1})_m$:
+\begin{equation}\label{eq:qpoch_flip}
+  (q; q)_m = \prod_{k=1}^m (1 - q^k) = (-1)^m q^{\binom{m+1}{2}} \phi_m(q),
+  \qquad
+  [m]!_q = \frac{q^{\binom{m+1}{2}} \phi_m(q)}{(q - 1)^m}.
+\end{equation}
+We also use the finite $q$-binomial theorem:
+\begin{equation}\label{eq:qbin}
+  (x; q^{-1})_t = \sum_{r=0}^t (-1)^r q^{-\binom{r}{2}} \binom{t}{r}_{q^{-1}} x^r
+  = \sum_{r=0}^t (-1)^r q^{\binom{r+1}{2} - rt} \binom{t}{r}_q x^r,
+\end{equation}
+where the second equality follows from $\binom{t}{r}_{q^{-1}} = q^{-r(t-r)} \binom{t}{r}_q$ and $-\binom{r}{2} - r(t-r) = \binom{r+1}{2} - rt$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:separated}]
+Extract the coefficient of $x^r y^s$ from~\eqref{eq:LM12} for $r, s \ge 0$ with $g = n - r - s \ge 0$.
+
+\emph{Step 1: Basis coefficients.} For any $0 \le r \le t$, let $t' := t - r \ge 0$. Using~\eqref{eq:qbin},~\eqref{eq:qpoch_flip}, and
+\[
+  \binom{t}{r}_q = \frac{[t]!_q}{[r]!_q [t']!_q}
+  = \frac{\phi_t(q)}{\phi_r(q)\phi_{t'}(q)}\,q^{\binom{t+1}{2} - \binom{r+1}{2} - \binom{t'+1}{2}}
+  = \frac{\phi_t(q)}{\phi_r(q)\phi_{t'}(q)}\,q^{r t'},
+\]
+we obtain
+\[
+  [x^r]\frac{(x; q^{-1})_t}{(q; q)_t}
+  = \frac{(-1)^r q^{\binom{r+1}{2} - rt}}{(-1)^t q^{\binom{t+1}{2}} \phi_t(q)}
+    \cdot \frac{\phi_t(q)}{\phi_r(q)\phi_{t'}(q)}\,q^{r t'}
+  = \frac{(-1)^{t'}}{\phi_r(q)\phi_{t'}(q)}\,q^{\binom{r+1}{2} - rt + r t' - \binom{t+1}{2}}.
+\]
+Since $t = r + t'$, the exponent simplifies identically to
+\[
+  \binom{r+1}{2} - r(r + t') + r t' - \binom{r + t' + 1}{2}
+  = -r^2 - r t' - \binom{t' + 1}{2}
+\]
+(formalized as \texttt{wr\_exponent\_identity} in Lean). This yields $[x^r](x; q^{-1})_t / (q; q)_t = w_r(t)$ as in~\eqref{eq:wr}.
+
+\emph{Step 2: Main summation coefficient.} For $0 \le t, u \le n - 1$ with $t + u \le n$, apply~\eqref{eq:qpoch_flip} to the factor
+\[
+  \tilde{c}_n(t, u) := q^{tu - t - u}\,
+  \frac{[n-t-1]!_q [n-u-1]!_q}{[n-1]!_q [n-t-u]!_q}\,
+  \frac{q^n - q^t - q^u + 1}{q - 1}.
+\]
+The total exponent of $(q - 1)$ is
+\[
+  -(n - t - 1) - (n - u - 1) + (n - 1) + (n - t - u) - 1 = 0
+\]
+(\texttt{q\_minus\_one\_power\_cancel}). Factoring $q^n - q^t - q^u + 1 = q^n(1 - q^{t-n} - q^{u-n} + q^{-n})$, the total remaining exponent of $q$ is
+\[
+  tu - t - u + n + \binom{n-t}{2} + \binom{n-u}{2} - \binom{n}{2} - \binom{n-t-u+1}{2} = 0
+\]
+(\texttt{cn\_exponent\_identity}). Hence $\tilde{c}_n(t, u) = c_n(t, u)$ identically as in~\eqref{eq:cn}.
+
+\emph{Step 3: Boundary terms.} The term $(x; q^{-1})_n / (q; q)_n$ in~\eqref{eq:LM12} contributes only when $s = 0$, with coefficient $w_r(n)$. Setting $t' = n - r$, its $q$-exponent is
+\[
+  -r^2 - r(n - r) - \binom{n - r + 1}{2} = -\binom{n + 1}{2} - \binom{r}{2}
+\]
+(\texttt{boundary\_exponent\_identity}). Symmetrically, $(y; q^{-1})_n / (q; q)_n$ contributes $w_s(n)$ when $r = 0$, giving~\eqref{eq:boundary}.
+
+\emph{Step 4: Genus $0$.} When $r, s \ge 1$ and $r + s = n$, we have $B_{n,q}(r, s) = 0$, and the only index pair satisfying $r \le t$, $s \le u$, $t + u \le n$ is $(t, u) = (r, s)$. Since
+\[
+  c_n(r, s) = \frac{\phi_{s-1}(q)\phi_{r-1}(q)}{\phi_{n-1}(q)\phi_0(q)}(1 - q^{-s} - q^{-r} + q^{-n})
+  = \frac{\phi_s(q)\phi_r(q)}{\phi_n(q)}(1 - q^{-n}),
+\]
+multiplying by $|G_n| = q^{n^2}\phi_n(q)$ gives
+\[
+  a_{r,s}(q) = q^{n^2 - r^2 - s^2}(1 - q^{-n}) = (q^n - 1) q^{2rs - n}
+\]
+(\texttt{genus0\_exponent\_identity}). When $(r, s) = (0, n)$, the main sum is empty and only the $r = 0$ term in $B_{n,q}(0, n)$ survives, giving $B_{n,q}(0, n) = q^{-n^2}/\phi_n(q) = 1/|G_n|$, so $a_{0,n}(q) = 1$; symmetrically $a_{n,0}(q) = 1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:limit} (Question 2)}\label{sec:thm2}
+
+We begin with an exact monotonicity and perturbation lemma for $c_n(t, u)$.
+
+\begin{lemma}[Monotonicity and Uniform Bound on $c_n(t, u)$]\label{lem:cn}
+For every prime power $q \ge 2$, every integer $n \ge 2$, and all integers $0 \le t, u \le n - 1$ with $t + u \le n$:
+\begin{enumerate}
+  \item $c_n(t, 0) = c_n(0, u) = 1$;
+  \item if $t, u \ge 1$, then $0 < c_n(t, u) < c_n(t, u - 1) \le 1$;
+  \item $0 \le 1 - c_n(t, u) \le \dfrac{q}{(q - 1)^2}(q^t - 1)(q^u - 1) q^{-n}$;
+  \item for every fixed pair $(t, u) \in \mathbb{Z}_{\ge 0}^2$,
+  \[
+    \lim_{n \to \infty} q^n\bigl(c_n(t, u) - 1\bigr) = -\frac{(q^t - 1)(q^u - 1)}{q - 1} = -(q - 1)[t]_q [u]_q.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) is immediate from~\eqref{eq:cn} since $1 - q^{t-n} - q^{-n} + q^{-n} = 1 - q^{t-n} = \phi_{n-t}(q)/\phi_{n-t-1}(q)$.
+
+For (2), clearly $c_n(t, u) > 0$ because
+\[
+  1 - q^{t-n} - q^{u-n} + q^{-n}
+  = (1 - q^{t-n})(1 - q^{u-n}) + q^{-n}(1 - q^{t+u-n}) > 0
+\]
+as $t + u \le n$ and $t, u \le n - 1$. Writing $Q = q^n$, $T = q^t$, $V = q^{u-1}$, and $U = qV = q^u$, we compute
+\[
+  \frac{c_n(t, u)}{c_n(t, u - 1)}
+  = \frac{\phi_{n-u-1}(q)\phi_{n-t-u+1}(q)}{\phi_{n-u}(q)\phi_{n-t-u}(q)}\,
+    \frac{1 - q^{t-n} - q^{u-n} + q^{-n}}{1 - q^{t-n} - q^{u-1-n} + q^{-n}}
+  = \frac{(Q - TV)(Q - T - qV + 1)}{(Q - qV)(Q - T - V + 1)}.
+\]
+Subtracting numerator from denominator yields the exact identity (\texttt{cn\_step\_diff\_identity} and \texttt{cn\_step\_diff\_factor\_pos}):
+\begin{equation}\label{eq:cn_step}
+  (Q - qV)(Q - T - V + 1) - (Q - TV)(Q - T - qV + 1)
+  = V(T - 1)(Q - T - U + q).
+\end{equation}
+Since $q \ge 2$, $T \ge q \ge 2$, $U \ge q \ge 2$, and $Q \ge TU$, we have
+\[
+  Q - T - U + q = (Q - TU) + (T - 1)(U - 1) + (q - 1) > 0
+\]
+(\texttt{cn\_step\_diff\_factor\_gt\_zero}). Hence $0 < c_n(t, u) < c_n(t, u - 1) \le c_n(t, 0) = 1$.
+
+For (3), if $t = 0$ or $u = 0$ both sides vanish. For $t, u \ge 1$, telescoping via~\eqref{eq:cn_step} and using $c_n(t, j - 1) \le 1$ gives
+\[
+  1 - c_n(t, u)
+  = \sum_{j=1}^u c_n(t, j - 1)\,\frac{q^{j-1}(q^t - 1)(q^n - q^t - q^j + q)}{(q^n - q^j)(q^n - q^t - q^{j-1} + 1)}.
+\]
+For every $1 \le j \le u$, we have $q^n - q^t - q^j + q \le q^n - q^t - q^{j-1} + 1$ since $(q - 1)(q^{j-1} - 1) \ge 0$ (\texttt{cn\_step\_ratio\_le\_one}), and $q^n - q^j \ge q^n - q^{n-1} = \frac{q-1}{q} q^n$. Therefore
+\[
+  1 - c_n(t, u)
+  \le \frac{q}{q - 1}\,q^{-n}(q^t - 1)\sum_{j=1}^u q^{j-1}
+  = \frac{q}{(q - 1)^2}(q^t - 1)(q^u - 1) q^{-n}.
+\]
+
+For (4), the case $t = 0$ or $u = 0$ is trivial. For $t, u \ge 1$, let $z := q^{-n}$. Rewrite
+\[
+  c_n(t, u) = \frac{\prod_{j=0}^{t-2} (1 - q^{t+u-1-j} z)}{\prod_{j=0}^{t-1} (1 - q^{t-j} z)}
+              \bigl(1 - (q^t + q^u - 1) z\bigr).
+\]
+This is a rational function of $z$ equal to $1$ at $z = 0$. Expanding to first order in $z$ gives the coefficient of $z$:
+\begin{align*}
+  -\sum_{j=0}^{t-2} q^{t+u-1-j} + \sum_{j=0}^{t-1} q^{t-j} - (q^t + q^u - 1)
+  &= \frac{-q^u(q^t - q) + (q^{t+1} - q) - (q - 1)(q^t + q^u - 1)}{q - 1} \\
+  &= -\frac{(q^t - 1)(q^u - 1)}{q - 1}
+\end{align*}
+(\texttt{cn\_linear\_coeff\_identity}).
+\end{proof}
+
+\begin{lemma}[Summability and Generating Functions of $w_r(t)$ and $p_q(r)$]\label{lem:euler}
+Fix a prime power $q \ge 2$.
+\begin{enumerate}
+  \item For every $r \in \mathbb{Z}_{\ge 0}$, $\sum_{t=r}^\infty w_r(t) = p_q(r)$ and $\sum_{t=r}^\infty (q^t - 1) w_r(t) = D_q(r) := q^{1-r} p_q(r - 1) - q^{-r} p_q(r)$ (with $p_q(-1) := 0$).
+  \item For every $M \ge 0$, $\sum_{t=0}^\infty \sum_{r=0}^t q^{Mt} |w_r(t)| < \infty$. In particular, for every $a \ge 0$, $\sum_{t=0}^\infty \sum_{r=0}^t r^a q^t |w_r(t)| < \infty$.
+  \item For every integer $m \ge 0$, $\sum_{r=0}^\infty p_q(r) q^{mr} = G_q(m)$; in particular $\sum_{r=0}^\infty p_q(r) = 1$, and $p_q$ is a probability distribution on $\mathbb{Z}_{\ge 0}$.
+  \item We have $D_q(0) = -\phi_\infty(q) < 0$ and $D_q(r) \ge 0$ for all $r \ge 1$ (with equality if and only if $q = 2$ and $r = 1$). Consequently $\sum_{r=0}^\infty |D_q(r)| = 2\phi_\infty(q)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (2), since $\phi_m(q) \ge \phi_\infty(q) > 0$ for all $m \ge 0$, setting $t' = t - r$ gives
+\[
+  |w_r(t)| \le \frac{q^{-r^2 - r t' - \binom{t'+1}{2}}}{\phi_\infty(q)^2}
+  \le \frac{q^{-(r^2 + t'^2)/2}}{\phi_\infty(q)^2}.
+\]
+Because $t = r + t'$, we have $q^{Mt} q^{-(r^2 + t'^2)/2} = q^{Mr - r^2/2}\,q^{Mt' - t'^2/2}$, which is summable over all $(r, t') \in \mathbb{Z}_{\ge 0}^2$. Since $r^a \le C_{a,q} q^r$ for all $r \ge 0$, the weighted sum $\sum_{t,r} r^a q^t |w_r(t)|$ also converges.
+
+For (1), by Euler's identity $\sum_{j=0}^\infty \frac{(-1)^j z^{\binom{j+1}{2}}}{(z; z)_j} a^j = (az; z)_\infty$ applied with $z = q^{-1}$ and $a = q^{-r}$,
+\[
+  \sum_{t=r}^\infty w_r(t)
+  = \frac{q^{-r^2}}{\phi_r(q)} \sum_{t'=0}^\infty \frac{(-1)^{t'} q^{-r t' - \binom{t'+1}{2}}}{\phi_{t'}(q)}
+  = \frac{q^{-r^2}}{\phi_r(q)}\,(q^{-r-1}; q^{-1})_\infty
+  = \frac{q^{-r^2}\,\phi_\infty(q)}{\phi_r(q)^2} = p_q(r).
+\]
+For the second identity, note that for every $t \ge 1$, $(x; q^{-1})_t = (1 - x)(x q^{-1}; q^{-1})_{t-1}$ and $(q^t - 1)/(q; q)_t = -1/(q; q)_{t-1}$. Thus, as absolutely convergent power series in $x$ (justified by (2)),
+\[
+  \sum_{t=0}^\infty (q^t - 1)\,\frac{(x; q^{-1})_t}{(q; q)_t}
+  = (x - 1)\sum_{j=0}^\infty \frac{(x q^{-1}; q^{-1})_j}{(q; q)_j}
+  = (x - 1)\sum_{r=0}^\infty q^{-r} p_q(r)\,x^r.
+\]
+Comparing the coefficient of $x^r$ on both sides yields $\sum_{t=r}^\infty (q^t - 1) w_r(t) = q^{1-r} p_q(r - 1) - q^{-r} p_q(r) = D_q(r)$.
+
+For (3), using (2) and Fubini's theorem, for every integer $m \ge 0$:
+\[
+  \sum_{r=0}^\infty p_q(r)\,q^{mr}
+  = \sum_{t=0}^\infty \sum_{r=0}^t w_r(t)\,q^{mr}
+  = \sum_{t=0}^\infty \frac{(q^m; q^{-1})_t}{(q; q)_t}
+  = \sum_{t=0}^m \binom{m}{t}_q = G_q(m),
+\]
+because $(q^m; q^{-1})_t = 0$ for $t > m$ and $(q^m; q^{-1})_t/(q; q)_t = \prod_{j=0}^{t-1} \frac{1 - q^{m-j}}{1 - q^{j+1}} = \binom{m}{t}_q$ for $0 \le t \le m$. At $m = 0$, this gives $\sum_{r=0}^\infty p_q(r) = G_q(0) = 1$.
+
+For (4), $D_q(0) = -p_q(0) = -\phi_\infty(q) < 0$. For $r \ge 1$,
+\[
+  \frac{q^{-r} p_q(r)}{q^{1-r} p_q(r - 1)}
+  = q^{-1} \cdot q^{-(2r - 1)} \cdot \frac{\phi_{r-1}(q)^2}{\phi_r(q)^2}
+  = \frac{q^{-2r}}{(1 - q^{-r})^2}
+  = \frac{1}{(q^r - 1)^2} \le 1,
+\]
+with equality iff $q^r = 2$, i.e., $(q, r) = (2, 1)$ (see {\small\texttt{tv\_d\_ratio\_le\_one}} and {\small\texttt{tv\_d\_ratio\_eq\_one\_iff}} in Lean). Hence $D_q(r) \ge 0$ for all $r \ge 1$, and telescoping gives $\sum_{r=1}^\infty D_q(r) = \lim_{R\to\infty}(p_q(0) - q^{-R} p_q(R)) = p_q(0) = \phi_\infty(q)$. Therefore $\sum_{r=0}^\infty |D_q(r)| = 2\phi_\infty(q)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+\emph{Part (1).} Substitute $(x, y) = (q^m, q^k)$ into~\eqref{eq:LM12}. For $m \ge 0$ and $n \ge \max(m, 1)$ (with $q \ge 3$ if $n = 1$), setting $y = 1$ forces $u = 0$ (since $(1; q^{-1})_u = \delta_{u,0}$), and Lemma~\ref{lem:cn}(1) gives $c_n(t, 0) = 1$. If $n > m$, the boundary term $(q^m; q^{-1})_n / (q; q)_n$ vanishes and we obtain $\sum_{t=0}^m \binom{m}{t}_q = G_q(m)$. If $n = m$, the boundary term is $\binom{n}{n}_q = 1$, and adding it to $\sum_{t=0}^{n-1} \binom{n}{t}_q$ again gives $G_q(n)$. By symmetry, $\E[q^{m S_n}] = G_q(m)$.
+
+For $m, k \ge 1$ and $n \ge m + k$, we have $n > m$ and $n > k$, so both boundary terms in~\eqref{eq:LM12} vanish at $(x, y) = (q^m, q^k)$. All pairs $(t, u)$ with $0 \le t \le m$ and $0 \le u \le k$ satisfy $t + u \le m + k \le n$ and $t, u \le n - 1$, yielding
+\[
+  \E[q^{m R_n + k S_n}] = \sum_{t=0}^m \sum_{u=0}^k c_n(t, u)\binom{m}{t}_q \binom{k}{u}_q.
+\]
+For $m = k = 1$ and $n \ge 2$, $c_n(1, 1) = q^{-1}(q^n - 2q + 1)/(q^{n-1} - 1) = 1 - (q - 1)/(q^n - q)$ (\texttt{q\_cov\_num\_identity}), so $\Cov(q^{R_n}, q^{S_n}) = \E[q^{R_n+S_n}] - 4 = -(q - 1)/(q^n - q)$. For general fixed $m, k \ge 1$, Lemma~\ref{lem:cn}(4) gives $\E[q^{m R_n + k S_n}] \to \sum_{t=0}^m \sum_{u=0}^k \binom{m}{t}_q \binom{k}{u}_q = G_q(m) G_q(k)$ and
+\[
+  \lim_{n\to\infty} q^n\bigl(\E[q^{m R_n + k S_n}] - G_q(m) G_q(k)\bigr)
+  = -(q - 1)\left(\sum_{t=1}^m [t]_q \binom{m}{t}_q\right)\left(\sum_{u=1}^k [u]_q \binom{k}{u}_q\right).
+\]
+Using $[t]_q \binom{m}{t}_q = [m]_q \binom{m-1}{t-1}_q$, the first sum equals $[m]_q G_q(m - 1)$ and the second equals $[k]_q G_q(k - 1)$.
+
+\emph{Part (2).} Extend $p_n(r, s) := \Prob(R_n = r, S_n = s)$ by $0$ for $r + s > n$. By Theorem~\ref{thm:separated} and Lemma~\ref{lem:euler}(1), for every $(r, s) \in \mathbb{Z}_{\ge 0}^2$ we decompose
+\begin{equation}\label{eq:tv_decomp}
+  q^n\bigl(p_n(r, s) - p_q(r) p_q(s)\bigr)
+  = A_n(r, s) - T_n(r, s) + q^n B_{n,q}(r, s),
+\end{equation}
+where
+\begin{align*}
+  A_n(r, s) &:= \sum_{\substack{r \le t < n,\; s \le u < n \\ t + u \le n}} q^n\bigl(c_n(t, u) - 1\bigr)\,w_r(t)\,w_s(u), \\
+  T_n(r, s) &:= q^n \sum_{\substack{t \ge r,\; u \ge s \\ t \ge n \text{ or } u \ge n \text{ or } t + u > n}} w_r(t)\,w_s(u).
+\end{align*}
+By Lemma~\ref{lem:cn}(3), $|q^n(c_n(t, u) - 1)| \le \frac{q}{(q-1)^2} q^{t+u}$ for all valid $(t, u)$. By Lemma~\ref{lem:euler}(2), the dominating function $\frac{q}{(q-1)^2} \sum_{t \ge r, u \ge s} q^{t+u} |w_r(t)| |w_s(u)|$ lies in $\ell^1(\mathbb{Z}_{\ge 0}^2)$. Therefore, by dominated convergence (applied both to the sum over $(t, u)$ for each fixed $(r, s)$ and to the outer $\ell^1(\mathbb{Z}_{\ge 0}^2)$ sum) and Lemma~\ref{lem:cn}(4),
+\[
+  \lim_{n\to\infty} A_n(r, s)
+  = -\frac{1}{q - 1}\left(\sum_{t=r}^\infty (q^t - 1) w_r(t)\right)\left(\sum_{u=s}^\infty (q^u - 1) w_s(u)\right)
+  = -\frac{D_q(r) D_q(s)}{q - 1}
+\]
+pointwise and in $\ell^1(\mathbb{Z}_{\ge 0}^2)$, by Lemma~\ref{lem:euler}(1). For the tail term $T_n$, whenever $t \ge n$, $u \ge n$, or $t + u > n$, we have $q^n \le q^{t+u}$, so
+\[
+  \sum_{r,s \ge 0} |T_n(r, s)|
+  \le \sum_{\substack{t, u \ge 0 \\ t + u \ge n}} \left(\sum_{r=0}^t q^t |w_r(t)|\right)\left(\sum_{s=0}^u q^u |w_s(u)|\right)
+  \xrightarrow{n\to\infty} 0
+\]
+by Lemma~\ref{lem:euler}(2). For the boundary term $B_{n,q}$, since $\phi_m(q) \ge \phi_\infty(q)$,
+\[
+  q^n \sum_{r,s \ge 0} |B_{n,q}(r, s)|
+  \le \frac{2 q^{n - \binom{n+1}{2}}}{\phi_\infty(q)^2} \sum_{r=0}^n q^{-\binom{r}{2}}
+  \xrightarrow{n\to\infty} 0.
+\]
+Combining the three estimates in~\eqref{eq:tv_decomp} proves $\ell^1(\mathbb{Z}_{\ge 0}^2)$ convergence:
+\[
+  \lim_{n\to\infty} \sum_{r,s \ge 0} \biggl|q^n\bigl(p_n(r, s) - p_q(r) p_q(s)\bigr) + \frac{D_q(r) D_q(s)}{q - 1}\biggr| = 0.
+\]
+In particular,
+\begin{align*}
+  \lim_{n\to\infty} q^n \dTV\bigl((R_n, S_n), (R_\infty, S_\infty)\bigr)
+  &= \frac{1}{2(q - 1)} \sum_{r,s \ge 0} |D_q(r) D_q(s)| \\
+  &= \frac{1}{2(q - 1)} \left(\sum_{r=0}^\infty |D_q(r)|\right)^2
+  = \frac{2\phi_\infty(q)^2}{q - 1}
+\end{align*}
+by Lemma~\ref{lem:euler}(4).
+
+\emph{Part (3).} Define the bounded pushforward operator $\Phi : \ell^1(\mathbb{Z}_{\ge 0}^2) \to \ell^1(\mathbb{Z}_{\ge 0})$ by $(\Phi f)(k) = \sum_{r=0}^k f(r, k - r)$. Applying $\Phi$ to the $\ell^1$ limit in Part~(2) gives
+\[
+  \lim_{n\to\infty} \sum_{k=0}^\infty \biggl|q^n\bigl(\Prob(n - g_n = k) - \Prob(R_\infty + S_\infty = k)\bigr) + \frac{1}{q - 1}\sum_{r=0}^k D_q(r) D_q(k - r)\biggr| = 0,
+\]
+yielding the stated total variation limit for $n - g_n$. Finally, for any fixed $a, b \ge 0$, weighting~\eqref{eq:tv_decomp} by $r^a s^b$ and using Lemma~\ref{lem:euler}(2) gives
+\[
+  q^n\bigl(\E[R_n^a S_n^b] - \E[R_\infty^a]\E[S_\infty^b]\bigr)
+  \xrightarrow{n\to\infty} -\frac{1}{q - 1}\left(\sum_{r=0}^\infty r^a D_q(r)\right)\left(\sum_{s=0}^\infty s^b D_q(s)\right),
+\]
+so $\E[R_n^a S_n^b] = \E[R_\infty^a]\E[S_\infty^b] + O_q(q^{-n})$. In particular, $\E[g_n] = n - \E[R_n + S_n] = n - 2\mu_q + O_q(q^{-n})$ and $\Var(g_n) = \Var(R_n + S_n) = 2\sigma_q^2 + O_q(q^{-n})$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:allgenus} (Question 1)}\label{sec:thm3}
+
+We use two elementary inequalities for $\phi_m(q) = \prod_{k=1}^m (1 - q^{-k})$ ($q \ge 2$):
+\begin{align}
+  0 \le \frac{\phi_m(q)}{\phi_\infty(q)} - 1
+  &= \frac{1 - \prod_{j=m+1}^\infty (1 - q^{-j})}{\prod_{j=m+1}^\infty (1 - q^{-j})}
+  \le \frac{\sum_{j=m+1}^\infty q^{-j}}{\phi_\infty(q)}
+  = \frac{q^{-m}}{(q - 1)\phi_\infty(q)} && (\forall m \ge 0), \label{eq:phi_ratio}\\
+  0 \le 1 - \frac{\phi_g(q)}{\phi_{g-k}(q)}
+  &= 1 - \prod_{j=g-k+1}^g (1 - q^{-j})
+  \le \sum_{j=g-k+1}^g q^{-j}
+  \le \frac{q^{-(g-k)}}{q - 1} && (\forall 0 \le k \le g). \label{eq:phi_diff}
+\end{align}
+Here we used $1 - \prod_j (1 - x_j) \le \sum_j x_j$ for $x_j \in [0, 1)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:allgenus}]
+\emph{Part (1).} Let $n \ge 2$ and $0 \le r, s \le n - 1$ with $g = n - r - s \ge 0$. Recall $|G_n| = q^{n^2}\phi_n(q) = q^{n^2}(1 - q^{-n})\phi_{n-1}(q)$. By Theorem~\ref{thm:separated} and Euler's identity (Lemma~\ref{lem:euler}(1)),
+\[
+  1 = \frac{\phi_r(q)\phi_s(q)}{\phi_\infty(q)^2}
+      \sum_{t'=0}^\infty \sum_{u'=0}^\infty \alpha_{r,t'}\,\alpha_{s,u'},
+  \qquad
+  \alpha_{r,t'} := \frac{(-1)^{t'} q^{-r t' - \binom{t'+1}{2}}}{\phi_{t'}(q)}.
+\]
+Dividing~\eqref{eq:thm1} by $T(n, q, r, s) / |G_n| = q^{-r^2 - s^2}\phi_\infty(q)^4 / (\phi_r(q)^2\phi_s(q)^2\phi_g(q)\phi_n(q))$ gives
+\[
+  \frac{a_{r,s}(q)}{T(n, q, r, s)} - 1 = I_1 - I_2 + I_3,
+\]
+where, letting $\mathcal{V} := \{(t', u') \in \mathbb{Z}_{\ge 0}^2 : t' + u' \le g,\ r + t' < n,\ s + u' < n\}$,
+\begin{align*}
+  I_1 &:= \frac{\phi_r(q)\phi_s(q)}{\phi_\infty(q)^2} \sum_{(t',u') \in \mathcal{V}} \alpha_{r,t'}\alpha_{s,u'}\bigl(F(t', u') - 1\bigr), \\
+  I_2 &:= \frac{\phi_r(q)\phi_s(q)}{\phi_\infty(q)^2} \sum_{(t',u') \in \mathbb{Z}_{\ge 0}^2 \setminus \mathcal{V}} \alpha_{r,t'}\alpha_{s,u'}, \\
+  I_3 &:= \frac{|G_n|\,B_{n,q}(r, s)}{T(n, q, r, s)},
+\end{align*}
+and
+\[
+  F(t', u') := \underbrace{\frac{\phi_{n-r-t'-1}(q)}{\phi_\infty(q)}}_{A}
+               \underbrace{\frac{\phi_{n-s-u'-1}(q)}{\phi_\infty(q)}}_{B}
+               \underbrace{\frac{\phi_g(q)}{\phi_{g-t'-u'}(q)}}_{C}
+               \underbrace{(1 - q^{-n})}_{D}
+               \underbrace{(1 - q^{r+t'-n} - q^{s+u'-n} + q^{-n})}_{E}.
+\]
+Notice $A, B \in [1, \phi_\infty(q)^{-1}]$ and $C, D, E \in (0, 1]$. For any $X = AB \ge 1$ and $Y = CDE \in (0, 1]$, we have $XY - 1 \le X - 1$ and $1 - XY \le 1 - Y$, so
+\[
+  |F(t', u') - 1| \le (X - 1) + (1 - Y) \le \frac{A - 1}{\phi_\infty(q)} + (B - 1) + (1 - C) + (1 - D) + (1 - E).
+\]
+Also note that $|\alpha_{r,t'}| \le \phi_\infty(q)^{-1} q^{-r t' - \binom{t'+1}{2}}$, $\phi_r(q)\phi_s(q)/\phi_\infty(q)^2 \le \phi_\infty(q)^{-2}$, and $t' - \binom{t'+1}{2} = -\binom{t'}{2}$ (\texttt{tp\_shift\_identity}). We bound each of the five terms summed over $(t', u') \in \mathcal{V}$ against $q^{-r t' - \binom{t'+1}{2} - s u' - \binom{u'+1}{2}}$, recalling $n - r = g + s$, $n - s = g + r$, and $S_0(q) = \sum_{j=0}^\infty q^{-\binom{j}{2}}$:
+\begin{itemize}
+  \item \emph{Term $(A - 1)/\phi_\infty(q)$:} By~\eqref{eq:phi_ratio} with $m = n - r - t' - 1 \ge 0$, $A - 1 \le \frac{q}{(q-1)\phi_\infty(q)} q^{t' - g - s}$. Multiplying by $q^{-r t' - \binom{t'+1}{2} - s u' - \binom{u'+1}{2}} \le q^{-t' - \binom{t'}{2} - \binom{u'}{2}}$ and summing over $(t', u') \in \mathbb{Z}_{\ge 0}^2$ gives at most $\frac{q}{(q-1)\phi_\infty(q)^2} S_0(q)^2 q^{-g - s}$.
+  \item \emph{Term $B - 1$:} Symmetrically, at most $\frac{q}{(q-1)\phi_\infty(q)} S_0(q)^2 q^{-g - r}$.
+  \item \emph{Term $1 - C$:} Vanishes at $(t', u') = (0, 0)$. For $t' \ge 1, u' \ge 0$, by~\eqref{eq:phi_diff},
+  \[
+    (1 - C)\,q^{-r t' - \binom{t'+1}{2} - s u' - \binom{u'+1}{2}}
+    \le \frac{1}{q - 1}\,q^{-g - r t' - s u' - \binom{t'}{2} - \binom{u'}{2}}
+    \le \frac{1}{q - 1}\,q^{-g - r}\,q^{-\binom{t'}{2} - \binom{u'}{2}}.
+  \]
+  Symmetrically, for $t' = 0, u' \ge 1$, the term is at most $\frac{1}{q-1} q^{-g - s} q^{-\binom{u'}{2}}$. Summing over all $(t', u') \neq (0, 0)$ gives at most $\frac{1}{q-1} S_0(q)^2 (q^{-g - r} + q^{-g - s}) \le \frac{2}{q-1} S_0(q)^2 q^{-g - \min(r, s)}$.
+  \item \emph{Term $1 - D$:} $1 - D = q^{-n} = q^{-g - r - s} \le q^{-g - \min(r, s)}$, contributing at most $S_0(q)^2 q^{-g - \min(r, s)}$.
+  \item \emph{Term $1 - E$:} $1 - E = q^{t' - g - s} + q^{u' - g - r} - q^{-n} \le q^{t' - g - s} + q^{u' - g - r}$. Using $t' - \binom{t'+1}{2} = -\binom{t'}{2}$ and $u' - \binom{u'+1}{2} = -\binom{u'}{2}$, summing gives at most $S_0(q)^2 (q^{-g - s} + q^{-g - r}) \le 2 S_0(q)^2 q^{-g - \min(r, s)}$.
+\end{itemize}
+Multiplying by the prefactor $\phi_\infty(q)^{-4}$ yields $|I_1| \le K_1(q)\,q^{-g - \min(r, s)}$ with
+\[
+  K_1(q) := \frac{S_0(q)^2}{\phi_\infty(q)^4}\left(\frac{q}{(q-1)\phi_\infty(q)^2} + \frac{q}{(q-1)\phi_\infty(q)} + \frac{2}{q-1} + 3\right).
+\]
+
+To bound $I_2$, rewrite $r t' + s u' + \binom{t'+1}{2} + \binom{u'+1}{2} = (r + 1)t' + (s + 1)u' + \binom{t'}{2} + \binom{u'}{2}$. Every $(t', u') \notin \mathcal{V}$ satisfies at least one of:
+\begin{itemize}
+  \item $t' + u' \ge g + 1$: then $(r + 1)t' + (s + 1)u' \ge (\min(r, s) + 1)(g + 1) \ge g + \min(r, s) + 1$ (\texttt{tail\_tpu\_case1\_ineq});
+  \item $r + t' \ge n$ (i.e., $t' \ge g + s$): then $(r + 1)t' + (s + 1)u' \ge (r + 1)(g + s) \ge g + \min(r, s)$ (\texttt{tail\_tpu\_case2\_ineq});
+  \item $s + u' \ge n$ (i.e., $u' \ge g + r$): symmetrically, $(r + 1)t' + (s + 1)u' \ge g + \min(r, s)$.
+\end{itemize}
+Hence $|I_2| \le \phi_\infty(q)^{-4} S_0(q)^2 q^{-g - \min(r, s)}$.
+
+To bound $I_3$, observe that $B_{n,q}(r, s)$ is nonzero only if $s = 0$ or $r = 0$. When $s = 0$ and $r \ge 1$ (so $g = n - r \ge 1$), the unique term of $B_{n,q}$ gives
+\[
+  |I_3| = \frac{q^{n^2}\phi_n(q)}{q^{n^2 - r^2}\phi_\infty(q)^4 / (\phi_r(q)^2\phi_g(q))} \cdot \frac{q^{-\binom{n+1}{2} - \binom{r}{2}}}{\phi_r(q)\phi_g(q)}
+  = \frac{\phi_n(q)\phi_r(q)}{\phi_\infty(q)^4}\,q^{-(n-r)(n+r+1)/2}
+  \le \frac{1}{\phi_\infty(q)^4}\,q^{-g}
+\]
+by $(n - r)(n + r + 1) \ge 2(n - r)$ (\texttt{boundary\_decay\_ineq}); the case $r = 0, s \ge 1$ is symmetric. When $r = s = 0$ (so $g = n \ge 2$), the two terms of $B_{n,q}(0, 0)$ give
+\[
+  |I_3| = \frac{2\phi_n(q)}{\phi_\infty(q)^4}\,q^{-\binom{n+1}{2}}
+  \le \frac{2}{\phi_\infty(q)^4}\,q^{-n - 1}
+  \le \frac{1}{\phi_\infty(q)^4}\,q^{-n},
+\]
+since $n \ge 2$ implies $\binom{n+1}{2} \ge n + 1$ and $q \ge 2$ implies $2 q^{-1} \le 1$.
+
+Summing $K_1(q) + S_0(q)^2/\phi_\infty(q)^4 + 1/\phi_\infty(q)^4$ gives $|a_{r,s}(q)/T(n, q, r, s) - 1| \le C_q q^{-g - \min(r, s)}$ with $C_q$ as in~\eqref{eq:Cq}.
+
+\emph{Part (2).} Let $n \ge 2$, $0 \le g \le n$, and set $k := n - g$. For any $r, s \ge 0$ with $r + s = k$, write $d := |r - s| = |2r - k| \in \{0, \dots, k\}$. Then $2(n^2 - r^2 - s^2) = (n + g)^2 - 2g^2 - d^2$ (\texttt{all\_genus\_exponent\_identity}), and $|\GL_g(\Fq)| = q^{g^2}\phi_g(q)$, so
+\[
+  T(n, q, r, s) = \frac{q^{(n + g)^2/2}}{|\GL_g(\Fq)|}\,\phi_\infty(q)^4\,\frac{q^{-d^2/2}}{\phi_r(q)^2\phi_s(q)^2},
+  \qquad
+  \sum_{r+s=k} T(n, q, r, s) = Q(n, g, q).
+\]
+For $g \ge 1$, every term in $N_{n,g}(q) = \sum_{r+s=k} a_{r,s}(q)$ satisfies $r, s \le k \le n - 1$, so Part~(1) applies to every summand. For $g = 0$ ($k = n$), the two endpoint terms $(r, s) \in \{(0, n), (n, 0)\}$ satisfy $a_{0,n}(q) = a_{n,0}(q) = 1$ and $T(n, q, 0, n) = T(n, q, n, 0) = \phi_\infty(q)^4 / \phi_n(q)^2 \in (0, 1)$, so $|a_{0,n}(q) - T(n, q, 0, n)| < 1$. Dividing by $Q(n, 0, q) \ge q^{n^2/2 - 1/2}\phi_\infty(q)^4$ (from the central term $d \in \{0, 1\}$ and $\phi_r(q) \le 1$), these two endpoints contribute at most $\frac{2 q^{1/2}}{\phi_\infty(q)^4} q^{-n^2/2} \le \frac{2 q^{1/2}}{\phi_\infty(q)^4} q^{-n/2}$.
+
+For all interior summands (where Part~(1) applies), observe that $\min(r, s) = (k - d)/2$ and
+\[
+  \frac{d^2}{2} + \frac{k - d}{2} = \frac{k}{2} + \frac{d(d - 1)}{2} \ge \frac{k}{2}
+\]
+(\texttt{theta\_tail\_exponent\_ineq} and \texttt{theta\_tail\_exponent\_identity}). Therefore
+\[
+  \sum_{r=0}^k \frac{q^{-d^2/2 - \min(r, k-r)}}{\phi_r(q)^2\phi_{k-r}(q)^2}
+  \le \frac{q^{-k/2}}{\phi_\infty(q)^4} \sum_{r=0}^k q^{-\binom{d}{2}}
+  \le \frac{2 S_0(q)}{\phi_\infty(q)^4}\,q^{-k/2},
+\]
+since each integer $d \ge 0$ occurs at most twice among $\{|2r - k| : 0 \le r \le k\}$. Meanwhile, the central term $d \in \{0, 1\}$ in $\Theta_q(k)/\phi_\infty(q)^4$ is at least $q^{-1/2}$. Thus the relative error from all interior terms is at most
+\[
+  C_q\,q^{-g} \cdot \frac{2 S_0(q) \phi_\infty(q)^{-4} q^{-k/2}}{q^{-1/2}}
+  = \frac{2 C_q S_0(q) q^{1/2}}{\phi_\infty(q)^4}\,q^{-(n + g)/2}.
+\]
+Adding the endpoint bound gives $|N_{n,g}(q)/Q(n, g, q) - 1| \le \widetilde{C}_q q^{-(n + g)/2}$ for all $n \ge 2$ and all $0 \le g \le n$.
+
+\emph{Part (3).} Re-index $\Theta_q(k)$ by $d = 2r - k \in \{-k, -k+2, \dots, k\}$, so $r = (k + d)/2$ and $k - r = (k - d)/2$. Then
+\[
+  \Theta_q(k) = \sum_{\substack{|d| \le k \\ d \equiv k \pmod 2}} q^{-d^2/2} \left(\frac{\phi_\infty(q)^2}{\phi_{(k+d)/2}(q)\,\phi_{(k-d)/2}(q)}\right)^2.
+\]
+For each term, let $m := \min((k + d)/2, (k - d)/2) = (k - |d|)/2$. Since $0 \le 1 - \frac{\phi_\infty(q)}{\phi_m(q)} = 1 - \prod_{j=m+1}^\infty (1 - q^{-j}) \le \sum_{j=m+1}^\infty q^{-j} = \frac{q^{-m}}{q - 1}$ and $1 - x^4 \le 4(1 - x)$ for $x \in [0, 1]$, we obtain
+\[
+  0 \le 1 - \left(\frac{\phi_\infty(q)^2}{\phi_{(k+d)/2}(q)\,\phi_{(k-d)/2}(q)}\right)^2
+  \le \frac{4 q^{-(k - |d|)/2}}{q - 1}.
+\]
+Multiplying by $q^{-d^2/2}$ and applying $d^2/2 + (k - |d|)/2 = k/2 + \binom{|d|}{2}$ gives total discrepancy from the truncated Jacobi theta sum bounded by $\frac{8 S_0(q)}{q - 1} q^{-k/2}$. The missing tail $|d| > k$ is bounded by $2 \sum_{|d| > k} q^{-d^2/2} = O_q(q^{-k^2/2}) = O_q(q^{-k/2})$. Writing $d = 2m$ for $k$ even and $d = 2m + 1$ for $k$ odd yields $\vartheta_3(0, q^{-2})$ and $\vartheta_2(0, q^{-2})$, respectively. Finally, when $g = \alpha n$ with $\alpha \in (0, 1)$ fixed, $(n + g)^2/2 - g^2 = (1 + 2\alpha - \alpha^2)n^2/2$ (\texttt{growth\_rate\_poly\_identity}) and $|\GL_g(\Fq)| = q^{g^2}\phi_g(q) = (1 + O_q(q^{-\alpha n})) q^{g^2}\phi_\infty(q)$, completing the proof.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:superchar} (Question 3)}\label{sec:thm4}
+
+Recall from Diaconis and Isaacs~\cite[Theorem~2.2]{DI08} that if $(\mathcal{K}, \mathcal{X})$ is a supercharacter theory of a finite group $G$, then the superclass sums $z_K := \sum_{g \in K} g$ ($K \in \mathcal{K}$) span a subalgebra of the center $Z(\mathbb{C}[G])$. In particular, the coefficient $[h] z_K^2 = |\{(u, v) \in K^2 : uv = h\}|$ must be constant as $h$ ranges over any single superclass $L \in \mathcal{K}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:superchar}]
+\emph{Positive cases.} When $n = 1$, $\GL_1(\Fq) = \Fq^\times$ is abelian with $K_1 = \{1\}$ and $K_0 = \Fq^\times \setminus \{1\}$. This forms a supercharacter theory paired with $\mathcal{X} = \{\{\mathbf{1}\}, \Irr(\Fq^\times) \setminus \{\mathbf{1}\}\}$, since the regular character minus $\mathbf{1}$ takes value $-1$ on $K_0$ and $q - 2$ on $K_1$. When $(n, q) = (2, 2)$, $\GL_2(\mathbb{F}_2) \cong S_3$, and $K_2 = \{I\}$, $K_1$ (the $3$ involutions), $K_0$ (the $2$ elements of order $3$) are precisely the conjugacy classes of $S_3$, giving the classical (finest) supercharacter theory.
+
+\emph{Case $n = 2$, $q \ge 3$.} Let $z_1 = \sum_{u \in K_1} u$. We compare $[h] z_1^2$ for two distinct elements of $K_0$:
+\begin{itemize}
+  \item Choose $\lambda \in \Fq^\times \setminus \{1\}$ (possible since $q \ge 3$) and let $h_1 = \lambda I \in K_0$. A pair $(u, v) \in K_1^2$ satisfies $uv = \lambda I$ if and only if $v = \lambda u^{-1}$ and both $u$ and $\lambda u^{-1}$ have eigenvalue $1$ (and are non-identity). Equivalently, $u$ has distinct eigenvalues $1$ and $\lambda$, so $u$ is uniquely determined by the ordered pair of distinct $1$-dimensional eigenspaces $(L_1, L_\lambda)$ in $\Fq^2$. There are $(q + 1)q = q(q + 1)$ such pairs, so $[h_1] z_1^2 = q(q + 1)$.
+  \item Let $h_2 \in K_0$ be a regular elliptic element. By Theorem~\ref{thm:separated} (genus $0$), $[h_2] z_1^2 = a_{1,1}(q) = q^2 - 1$.
+\end{itemize}
+Since $q(q + 1) - (q^2 - 1) = q + 1 > 0$ (\texttt{superchar\_gl2\_gap}), $z_1^2 \notin \spn\{z_0, z_1, z_2\}$, so $\mathcal{K}_{2,q}$ cannot form the superclasses of any supercharacter theory.
+
+\emph{Case $n \ge 3$, $q \ge 2$.} Let $z_{n-1} = \sum_{u \in K_{n-1}} u$, where $K_{n-1} = \{u \in \GL_n(\Fq) : \rk(u - I) = 1\}$. Every $u \in K_{n-1}$ is uniquely written as $u = I + a \otimes \alpha$ with $a \in \Fq^n \setminus \{0\}$, $\alpha \in (\Fq^n)^* \setminus \{0\}$, and $1 + \alpha(a) \neq 0$, up to the scaling $(a, \alpha) \mapsto (\lambda a, \lambda^{-1}\alpha)$ ($\lambda \in \Fq^\times$).
+
+For any $h \in K_{n-2}$ (so $\rk(h - I) = 2$) and any $(u, v) \in K_{n-1}^2$ with $uv = h$, the identities
+\[
+  h - I = u(v - I) + (u - I) = (u - I)v + (v - I)
+\]
+imply $\im(h - I) \subseteq \im(u - I) + \im(v - I)$ and $\ker(u - I) \cap \ker(v - I) \subseteq \ker(h - I)$. Since $\dim \im(u - I) = \dim \im(v - I) = 1$ and $\dim \im(h - I) = 2$, equality holds in both inclusions: writing $u = I + a \otimes \alpha$ and $v = I + b \otimes \beta$, the vectors $a, b$ form a basis of $\im(h - I)$ and the functionals $\alpha, \beta$ form a basis of $\ker(h - I)^\perp$.
+
+Now compare two elements of $K_{n-2}$:
+\begin{itemize}
+  \item Let $h_1 = c_2 \oplus I_{n-2}$, where $c_2 \in \GL_2(\Fq)$ is regular elliptic. Here $\im(h_1 - I) = \spn(e_1, e_2)$ and $\ker(h_1 - I) = \spn(e_3, \dots, e_n)$, so $\ker(h_1 - I)^\perp = \spn(e_1^*, e_2^*)$. Thus $u = u_2 \oplus I_{n-2}$ and $v = v_2 \oplus I_{n-2}$ with $u_2, v_2 \in \GL_2(\Fq)$ of fixed-space dimension $1$ and $u_2 v_2 = c_2$. By Theorem~\ref{thm:separated} (genus $0$), $[h_1] z_{n-1}^2 = a_{1,1}(q) = q^2 - 1$.
+  \item Let $h_2 = J_3(1) \oplus I_{n-3}$, where $J_3(1) = I_3 + e_1 e_2^* + e_2 e_3^*$ is the unipotent Jordan block of size $3$. Then $\im(h_2 - I) = \spn(e_1, e_2)$ and $\ker(h_2 - I)^\perp = \spn(e_2^*, e_3^*)$. Writing $a = a_1 e_1 + a_2 e_2$, $b = b_1 e_1 + b_2 e_2$, $\alpha = \alpha_2 e_2^* + \alpha_3 e_3^*$, and $\beta = \beta_2 e_2^* + \beta_3 e_3^*$, the equation $(I + a\otimes\alpha)(I + b\otimes\beta) - I = e_1 e_2^* + e_2 e_3^*$ becomes the $2 \times 2$ matrix identity
+  \[
+    \begin{pmatrix} a_1 & b_1 \\ a_2 & b_2 \end{pmatrix}
+    \begin{pmatrix} 1 & \alpha_2 b_2 \\ 0 & 1 \end{pmatrix}
+    \begin{pmatrix} \alpha_2 & \alpha_3 \\ \beta_2 & \beta_3 \end{pmatrix}
+    = I_2.
+  \]
+  Set $\Delta := a_1 b_2 - a_2 b_1 \neq 0$. Inverting the first two factors gives
+  \[
+    \begin{pmatrix} \alpha_2 & \alpha_3 \\ \beta_2 & \beta_3 \end{pmatrix}
+    = \frac{1}{\Delta}
+      \begin{pmatrix} b_2 + \alpha_2 a_2 b_2 & -b_1 - \alpha_2 a_1 b_2 \\ -a_2 & a_1 \end{pmatrix}.
+  \]
+  The $(1, 1)$ entry reads $\alpha_2(\Delta - a_2 b_2) = b_2$. If $\Delta - a_2 b_2 = 0$, then $b_2 = 0$, forcing $\Delta = -a_2 b_1 = 0$, a contradiction. Hence $\Delta - a_2 b_2 \neq 0$ is necessary, and conversely whenever $\Delta \neq 0$ and $\Delta - a_2 b_2 \neq 0$ there is a unique solution
+  \[
+    \alpha_2 = \frac{b_2}{\Delta - a_2 b_2}, \qquad
+    \beta_2 = -\frac{a_2}{\Delta}, \qquad
+    \beta_3 = \frac{a_1}{\Delta}, \qquad
+    \alpha_3 = -\frac{b_1 + \alpha_2 a_1 b_2}{\Delta},
+  \]
+  which automatically satisfies the invertibility conditions $1 + \alpha(a) = \Delta/(\Delta - a_2 b_2) \neq 0$ and $1 + \beta(b) = (\Delta - a_2 b_2)/\Delta \neq 0$, as well as $\det\binom{\alpha}{\beta} = \Delta^{-1} \neq 0$. Scaling $(a, b) \mapsto (\lambda a, \mu b)$ induces $(\alpha, \beta) \mapsto (\lambda^{-1}\alpha, \mu^{-1}\beta)$ and leaves $(u, v)$ invariant, while the lines $[a] = \im(u - I)$ and $[b] = \im(v - I)$ are uniquely recovered from $(u, v)$. Thus $[h_2] z_{n-1}^2$ equals the number of ordered pairs $([a], [b]) \in \mathbb{P}^1(\Fq)^2$ such that $a_1 b_2 \neq a_2 b_1$ and $a_1 b_2 \neq a_2(b_1 + b_2)$. Each condition forbids $q + 1$ pairs (the diagonal $[a] = [b]$ and the graph of $T = \binom{1\ 1}{0\ 1}$), and these two sets intersect only at $([(1:0)], [(1:0)])$. By inclusion-exclusion, $[h_2] z_{n-1}^2 = (q + 1)^2 - (2q + 1) = q^2$ (\texttt{superchar\_j3\_count\_identity}).
+\end{itemize}
+Since $q^2 \neq q^2 - 1$ for every $q \ge 2$ (\texttt{superchar\_gln\_gap}), we have $z_{n-1}^2 \notin \spn\{z_0, \dots, z_n\}$, proving Theorem~\ref{thm:superchar}.
+\end{proof}
+
+\section{Numerical Summary}\label{sec:tables}
+
+Tables~\ref{tab:constants}, \ref{tab:tv}, and~\ref{tab:theta} display representative high-precision values computed by \texttt{scripts/hp\_check.py} (50-digit \texttt{mpmath} arithmetic) and checked cell-by-cell by \texttt{scripts/check\_tex\_parity.py}.
+
+\begin{table}[ht]
+\centering
+\caption{Limiting constants for $q \in \{2, 3, 4, 5\}$ (50-digit \texttt{mpmath}, rounded to 10 significant digits).}\label{tab:constants}
+\small
+\begin{tabular}{ccccccc}
+\toprule
+$q$ & $\phi_\infty(q)$ & $\mu_q = \E[R_\infty]$ & $\sigma_q^2 = \Var(R_\infty)$ & $\frac{2\phi_\infty(q)^2}{q-1}$ & $\vartheta_3(0, q^{-2})$ & $\vartheta_2(0, q^{-2})$ \\
+\midrule
+$2$ & $0.2887880951$ & $0.8501798309$ & $0.4160680765$ & $0.1667971277$ & $1.5078201299$ & $1.5029472613$ \\
+$3$ & $0.5601260779$ & $0.4597407579$ & $0.2882878913$ & $0.3137412232$ & $1.2225270590$ & $1.1689582734$ \\
+$4$ & $0.6885375371$ & $0.3169137261$ & $0.2273929102$ & $0.3160559600$ & $1.1250305176$ & $1.0039063096$ \\
+$5$ & $0.7603327959$ & $0.2417310803$ & $0.1874262588$ & $0.2890529802$ & $1.0800051200$ & $0.8958582782$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Convergence of $q^n \dTV((R_n, S_n), (R_\infty, S_\infty))$ to $2\phi_\infty(q)^2/(q - 1)$ for $q \in \{2, 3, 4\}$.}\label{tab:tv}
+\begin{tabular}{cccc}
+\toprule
+$n$ & $q = 2$ & $q = 3$ & $q = 4$ \\
+\midrule
+$4$ & $0.1959927708$ & $0.3211703571$ & $0.3196849733$ \\
+$6$ & $0.1747921139$ & $0.3145475855$ & $0.3162822834$ \\
+$8$ & $0.1687451417$ & $0.3138308768$ & $0.3160701063$ \\
+$10$ & $0.1672808497$ & $0.3137511854$ & $0.3160568442$ \\
+$12$ & $0.1669178536$ & $0.3137423301$ & $0.3160560153$ \\
+\midrule
+Limit & $0.1667971277$ & $0.3137412232$ & $0.3160559600$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Uniform all-genus ratio $N_{n,g}(q) / \bigl(q^{(n+g)^2/2}/|\GL_g(\Fq)|\bigr)$ versus Jacobi theta limits for $q = 2$.}\label{tab:theta}
+\begin{tabular}{cccccc}
+\toprule
+$n$ & $g$ & $k = n - g$ & Observed ratio & Target ($\vartheta_3$ or $\vartheta_2$) & Relative error \\
+\midrule
+$8$ & $0$ & $8$ & $1.5019302070$ & $1.5078201300$ & $0.00390625$ \\
+$10$ & $0$ & $10$ & $1.5063476490$ & $1.5078201300$ & $0.00097656$ \\
+$12$ & $0$ & $12$ & $1.5074520100$ & $1.5078201300$ & $0.00024414$ \\
+$9$ & $0$ & $9$ & $1.5000118170$ & $1.5029472610$ & $0.00195312$ \\
+$11$ & $0$ & $11$ & $1.5022134000$ & $1.5029472610$ & $0.00048828$ \\
+$10$ & $5$ & $5$ & $0.6900403601$ & $1.5029472610$ & $0.54087500$ \\
+$12$ & $6$ & $6$ & $0.8704802299$ & $1.5078201300$ & $0.42269000$ \\
+$12$ & $4$ & $8$ & $1.1637005610$ & $1.5078201300$ & $0.22822300$ \\
+$11$ & $5$ & $6$ & $0.8772305277$ & $1.5078201300$ & $0.41821300$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}\label{sec:conclusion}
+
+All three open questions of Lewis and Morales~\cite{LM16} on two-factor regular elliptic factorizations in $\GL_n(\Fq)$ are resolved unconditionally: Theorems~\ref{thm:separated} and~\ref{thm:limit} hold for every prime power $q \ge 2$ and every integer $n \ge 2$ (and also for $n = 1$ when $q \ge 3$, where regular elliptic elements exist); Theorem~\ref{thm:allgenus} establishes explicit non-asymptotic bounds and uniform all-genus Jacobi theta asymptotics for every prime power $q \ge 2$ and every integer $n \ge 2$ (with $n = 1, q \ge 3$ given directly by $a_{0,0}(q) = 0$ and $a_{0,1}(q) = a_{1,0}(q) = 1$); and Theorem~\ref{thm:superchar} classifies all prime powers $q \ge 2$ and integers $n \ge 1$ for which the fixed-space dimension partition yields a supercharacter theory, namely $n = 1$ and $(n, q) = (2, 2)$.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{DI08} P.~Diaconis and I.~M.~Isaacs, Supercharacters and superclasses for algebra groups, \emph{Trans.\ Amer.\ Math.\ Soc.}\ \textbf{360} (2008), no.~5, 2359-2392.
+\bibitem{LM16} J.~B.~Lewis and A.~H.~Morales, $\GL_n(\Fq)$-analogues of factorization problems in the symmetric group, \emph{European J.\ Combin.}\ \textbf{58} (2016), 75-95 (arXiv:1511.00711v2, doi:10.1016/j.ejc.2016.05.004).
+\bibitem{LRS} J.~B.~Lewis, V.~Reiner, and D.~Stanton, Reflection factorizations of Singer cycles, \emph{J.\ Algebraic Combin.}\ \textbf{40} (2014), no.~3, 663-691.
+\end{thebibliography}
+
+\appendix
+\section{Verification Architecture and Formal Declaration Inventory}\label{app:verify}
+
+This appendix separates what is proved analytically, what is checked computationally, and what is formally kernel-checked in Lean 4.36.0.
+
+\begin{enumerate}
+  \item \emph{Purely analytical proofs.} Theorems~\ref{thm:separated}, \ref{thm:limit}, \ref{thm:allgenus}, and \ref{thm:superchar} and Lemmas~\ref{lem:cn} and~\ref{lem:euler} are proved analytically in Sections~\ref{sec:thm1} through~\ref{sec:thm4}, using~\cite[Theorem~1.2]{LM16}, Euler's $q$-series identity, Fubini's theorem, dominated convergence in $\ell^1(\mathbb{Z}_{\ge 0}^2)$, and~\cite[Theorem~2.2]{DI08}.
+
+  \item \emph{Exact zero-float script (\texttt{scripts/verify\_zero\_float.py}).} Passes AST purity check \texttt{(0, 0, 0)} (zero \texttt{float()} calls, zero float literals, zero banned numerical imports). Uses only exact integers, \texttt{fractions.Fraction}, and symbolic \texttt{sympy}. Verifies:
+  \begin{itemize}
+    \item 5 symbolic polynomial identities (exponent cancellations, step-difference factorization, linear $q^{-n}$ telescoping);
+    \item exhaustive brute-force enumeration of~\eqref{eq:LM12} and Theorem~\ref{thm:separated} in $\GL_2(\mathbb{F}_2)$ (order $6$), $\GL_2(\mathbb{F}_3)$ (order $48$), and $\GL_3(\mathbb{F}_2)$ (order $168$);
+    \item exact agreement between Theorem~\ref{thm:separated} and~\eqref{eq:LM12}, nonnegativity, and sum-to-$1$ across 401 $(q, n, r, s)$ tuples ($q \in \{2, 3, 4, 5\}$; $2 \le n \le 7$ for $q = 2$, $1 \le n \le 7$ for $q = 3$, and $1 \le n \le 6$ for $q \in \{4, 5\}$), including 122 genus-$0$ checks;
+    \item 1716 exact checks of $0 < c_n(t, u) \le c_n(t, u - 1) \le 1$ and $1 - c_n(t, u) \le \frac{q}{(q-1)^2}(q^t - 1)(q^u - 1) q^{-n}$;
+    \item exact covariance $\Cov(q^{R_n}, q^{S_n}) = -(q - 1)/(q^n - q)$ for $q \in \{2, 3, 4, 5\}, 2 \le n \le 5$, and Galois numbers $G_q(m)$ for $q \in \{2, 3\}, 0 \le m \le 3$;
+    \item exact Theorem~\ref{thm:superchar} counts: full $z_1^2$ multiplication tables in $\GL_2(\mathbb{F}_2)$, $\GL_2(\mathbb{F}_3)$, $\GL_2(\mathbb{F}_5)$; rank-$1$ factorization counts $[c_2 \oplus I_{n-2}] z_{n-1}^2 = q^2 - 1$ and $[J_3(1) \oplus I_{n-3}] z_{n-1}^2 = q^2$ in $\GL_3(\mathbb{F}_2)$, $\GL_3(\mathbb{F}_3)$, $\GL_3(\mathbb{F}_5)$, $\GL_4(\mathbb{F}_2)$; and the $J_3(1)$ line-pair parametrization bijection for $p \in \{2, 3, 5, 7\}$.
+  \end{itemize}
+  Output \texttt{summary.json} contains zero floats and reproduces identically under \texttt{--check}.
+
+  \item \emph{High-precision check (\texttt{scripts/hp\_check.py}) and tests (\texttt{tests/test\_suite.py}).} Computes all constants and tables in Section~\ref{sec:tables} at 50 decimal digits via \texttt{mpmath} (verifying $\sum_{r=0}^{14} p_q(r) = 1$ to $10^{-45}$ and verifying the explicit bound $|a_{r,s}/T - 1| \le C_q q^{-g-\min(r,s)}$ for $q \in \{2, 3, 4, 5\}$, $2 \le n \le 10$, $0 \le r, s \le n - 1$). The \texttt{pytest -W error} suite executes 26 tests with zero warnings.
+
+  \item {\raggedright\emph{Pure-\texttt{Init} Lean 4.36.0 module.} File {\small\texttt{lean/EllipticFactorizations.lean}}: zero Mathlib, zero \texttt{Classical.choice}, zero \texttt{sorry}, zero \texttt{native\_decide}, compiled with \texttt{warningAsError = true} and independently re-checked via\linebreak[1] {\small\texttt{lake env leanchecker --fresh EllipticFactorizations}}. It formalizes only the exact integer polynomial identities, monotonicity/exponent inequalities, and finite-case arithmetic checks listed verbatim below (not real limits, dominated convergence, or Euler's infinite product identity).\par}
+
+  \begin{itemize}\raggedright\small
+    \item \emph{Axioms} \texttt{[propext, Quot.sound]} (27 declarations):
+    \texttt{cn\_exponent\_identity}, \texttt{q\_minus\_one\_power\_cancel}, \texttt{wr\_exponent\_identity}, \texttt{boundary\_exponent\_identity}, \texttt{genus0\_exponent\_identity}, \texttt{all\_genus\_exponent\_identity}, \texttt{growth\_rate\_poly\_identity}, \texttt{cn\_step\_diff\_identity}, \texttt{cn\_step\_diff\_factor\_pos}, \texttt{cn\_step\_diff\_factor\_gt\_zero}, \texttt{cn\_step\_ratio\_le\_one}, \texttt{cn\_linear\_coeff\_identity}, \texttt{tv\_d\_ratio\_le\_one}, \texttt{tv\_d\_ratio\_eq\_one\_iff}, \texttt{q\_cov\_num\_identity}, \texttt{theta\_tail\_exponent\_ineq}, \texttt{theta\_tail\_exponent\_identity}, \texttt{tail\_tpu\_case1\_ineq}, \texttt{tail\_tpu\_case2\_ineq}, \texttt{boundary\_decay\_ineq}, \texttt{tp\_shift\_identity}, \texttt{superchar\_gl2\_gap}, \texttt{superchar\_gl2\_gap\_pos}, \texttt{superchar\_j3\_count\_identity}, \texttt{superchar\_gln\_gap}, \texttt{superchar\_gln\_gap\_ne}, \texttt{q\_ge\_3\_superchar\_gap}.
+    \item \emph{Axiom} \texttt{[propext]} (1 declaration): \texttt{q\_moment\_m2\_check}.
+    \item \emph{No axioms} \texttt{[]} (16 declarations, proved by \texttt{decide}):
+    \texttt{genus0\_gl2\_f2}, \texttt{genus0\_gl3\_f2}, \texttt{genus0\_gl4\_f2\_13}, \texttt{genus0\_gl4\_f2\_22}, \texttt{genus0\_gl2\_f3}, \texttt{genus0\_gl3\_f3}, \texttt{j3\_param\_card\_p2}, \texttt{j3\_param\_card\_p3}, \texttt{j3\_param\_card\_p5}, \texttt{galois\_numbers\_q2\_check}, \texttt{galois\_numbers\_q3\_check}, \texttt{gl2\_f3\_z1sq\_diff}, \texttt{gl3\_f2\_z2sq\_diff}, \texttt{cov\_gl2\_f2\_check}, \texttt{cov\_gl3\_f2\_check}, \texttt{cov\_gl2\_f3\_check}.
+  \end{itemize}
+\end{enumerate}
+
+\end{document}
